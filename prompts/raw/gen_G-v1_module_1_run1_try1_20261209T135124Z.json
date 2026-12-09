@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "20261209T135124Z",
+  "tag": "gen_G-v1_module_1_run1_try1",
+  "metadata": {
+    "mode": "generate",
+    "module_name": "module_1",
+    "variant": "G-v1",
+    "run": 1,
+    "attempt": 1
+  },
+  "prompt": "Génère des tests unitaires pytest pour le module Python `module_1` (`src/module_1.py`).\n\nVoici le code source du module :\n```python\ndef calculer_remise(prix: float, quantite: int) -> float:\n    if prix < 0 or quantite <= 0:\n        raise ValueError('prix ou quantité invalide')\n    total = prix * quantite\n    if quantite >= 50:\n        return total * 0.8\n    if quantite >= 10:\n        return total * 0.9\n    return total\n```\n\nRéponds UNIQUEMENT avec un objet JSON valide respectant strictement cette structure :\n{\n  \"module_name\": \"module_1\",\n  \"imports\": [\"import pytest\", \"from src.module_1 import ...\"],\n  \"tests\": [\n    {\n      \"name\": \"test_...\",\n      \"target_function\": \"nom_fonction\",\n      \"objective\": \"Description courte du test\",\n      \"code\": \"def test_...():\\n    ...\"\n    }\n  ]\n}\n",
+  "response": {
+    "provider": "mock",
+    "model": "mock-expert-v1",
+    "raw_text": "{\"module_name\": \"module_1\", \"imports\": [\"import pytest\", \"from src.module_1 import calculer_remise\"], \"tests\": [{\"name\": \"test_calculer_remise_seuil_10\", \"target_function\": \"calculer_remise\", \"objective\": \"Vérifier la remise de 10% exactement au seuil quantite == 10.\", \"code\": \"def test_calculer_remise_seuil_10():\\n    assert calculer_remise(10.0, 10) == pytest.approx(90.0)\\n\"}]}",
+    "prompt_tokens": 104,
+    "completion_tokens": 34,
+    "total_tokens": 138,
+    "duration_seconds": 0.0,
+    "raw_file": null,
+    "replayed": false
+  }
+}

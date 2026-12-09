@@ -1,0 +1,6 @@
+timestamp_utc,module,variant,run,provider,model,attempts,json_valid,num_tests,prompt_tokens,completion_tokens,total_tokens,duration_seconds,raw_file
+2026-12-09T07:39:11Z,comptes,G-v2,1,mock,mock-expert-v1,1,True,2,481,88,569,0.0,prompts\raw\gen_G-v2_comptes_run1_try1_20261209T073911Z.json
+2026-12-09T07:39:11Z,module_1,G-v2,1,mock,mock-expert-v1,1,True,1,342,34,376,0.0,prompts\raw\gen_G-v2_module_1_run1_try1_20261209T073911Z.json
+2026-12-09T07:39:45Z,comptes,G-v2,1,mock,mock-expert-v1,1,True,2,481,88,569,0.0,C:\Users\User\Desktop\GI3\Projet_Test\Generation-de-tests-unitaires-Python-par-IA-et-valuation-par-mutation-testing\prompts\raw\gen_G-v2_comptes_run1_try1_20261209T073911Z.json
+2026-12-09T13:51:24Z,module_1,G-v1,1,mock,mock-expert-v1,1,True,1,104,34,138,0.0,prompts\raw\gen_G-v1_module_1_run1_try1_20261209T135124Z.json
+2026-12-09T13:53:33Z,module_1,G-v1,1,groq,openai/gpt-oss-120b,1,True,5,348,937,1285,4.17,prompts\raw\gen_G-v1_module_1_run1_try1_20261209T135333Z.json

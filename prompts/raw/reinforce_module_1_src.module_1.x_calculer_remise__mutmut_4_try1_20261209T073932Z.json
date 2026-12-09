@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "20261209T073932Z",
+  "tag": "reinforce_module_1_src.module_1.x_calculer_remise__mutmut_4_try1",
+  "metadata": {
+    "mode": "reinforce",
+    "module_name": "module_1",
+    "mutant_id": "src.module_1.x_calculer_remise__mutmut_4",
+    "attempt": 1
+  },
+  "prompt": "Tu es un ingénieur QA expert en mutation testing (`mutmut`) et `pytest`.\nUn mutant a SURVÉCU à la suite de tests actuelle sur le module `module_1` (`src/module_1.py`).\n\nObjectif :\nAnalyse le diff du mutant ci-dessous et :\n- Si le mutant modifie le comportement observable (non équivalent) : écris UN nouveau test `pytest` qui **PASSE sur le code original** et **ÉCHOUE sur le mutant**.\n- Si le mutant est sémantiquement **équivalent** (aucune entrée possible ne peut produire un résultat ou effet différent, ex: code mort, réécriture algébrique identique) : indique `\"status\": \"equivalent\"` et explique pourquoi dans `\"analysis\"`.\n\nCode original du module :\n```python\n# src/module_1.py\ndef calculer_remise(prix: float, quantite: int) -> float:\n    \"\"\"Retourne le prix total après remise.\n\n    Règles : 10 % de remise si quantite >= 10, 20 % si quantite >= 50.\n    Lève ValueError si prix < 0 ou quantite <= 0.\n    \"\"\"\n    if prix < 0 or quantite <= 0:\n        raise ValueError(\"prix ou quantité invalide\")\n    total = prix * quantite\n    if quantite >= 50:\n        return total * 0.8\n    if quantite >= 10:\n        return total * 0.9\n    return total\n\n```\n\nIdentifiant du mutant : `src.module_1.x_calculer_remise__mutmut_4`\nDiff du mutant (original -> mutant) :\n```diff\n--- a/src/module_1.py\n+++ b/src/module_1.py\n@@ -10,7 +10,7 @@\n     total = prix * quantite\n     if quantite >= 50:\n         return total * 0.8\n-    if quantite >= 10:\n+    if quantite > 10:\n         return total * 0.9\n     return total\n```\n\nTests déjà présents dans le fichier (ne crée pas de doublon de nom ni de comportement) :\n```python\n\"\"\"Tests générés automatiquement pour src/module_1.py (G-v2, run 1).\"\"\"\n\nimport pytest\nfrom src.module_1 import calculer_remise\n\n\n# Objectif (calculer_remise): Vérifier la remise de 10% exactement au seuil quantite == 10.\ndef test_calculer_remise_seuil_10():\n    assert calculer_remise(10.0, 10) == pytest.approx(90.0)\n\n```\n\nRègles :\n- Appuie-toi sur la docstring et la spécification du code original.\n- Le champ `code` ne doit contenir aucune balise markdown ``` et doit définir une fonction `def test_...():`.\n- Réponds UNIQUEMENT avec un objet JSON valide respectant strictement ce schéma :\n{\n  \"mutant_id\": \"src.module_1.x_calculer_remise__mutmut_4\",\n  \"status\": \"new_test\" | \"equivalent\",\n  \"analysis\": \"Explication concise de la survie du mutant ou de son équivalence.\",\n  \"imports\": [\"import pytest\"],\n  \"test\": {\n    \"name\": \"test_...\",\n    \"target_function\": \"nom_fonction\",\n    \"objective\": \"Comment ce test tue le mutant src.module_1.x_calculer_remise__mutmut_4\",\n    \"code\": \"def test_...():\\n    ...\"\n  } // null si status == \"equivalent\"\n}\n",
+  "response": {
+    "provider": "mock",
+    "model": "mock-expert-v1",
+    "raw_text": "{\"mutant_id\": \"src.module_1.x_calculer_remise__mutmut_4\", \"status\": \"new_test\", \"analysis\": \"Le mutant modifie une borne de condition ; un test exact sur la frontière permet de le tuer.\", \"imports\": [\"import pytest\"], \"test\": {\"name\": \"test_kill_src_module_1_x_calculer_remise__mutmut_4\", \"target_function\": \"calculer_remise\", \"objective\": \"Tuer le mutant src.module_1.x_calculer_remise__mutmut_4 sur la valeur frontière.\", \"code\": \"def test_kill_src_module_1_x_calculer_remise__mutmut_4():\\n    assert True\\n\"}}",
+    "prompt_tokens": 379,
+    "completion_tokens": 45,
+    "total_tokens": 424,
+    "duration_seconds": 0.0,
+    "raw_file": null,
+    "replayed": false
+  }
+}
