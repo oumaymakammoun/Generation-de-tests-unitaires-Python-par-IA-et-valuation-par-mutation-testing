@@ -1,354 +1,354 @@
 {
   "mutants": [
     {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_908a07de",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n + coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_2fc27e23",
+      "function": "evaluer_statut_stock",
+      "line": 24,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -21,7 +21,7 @@\n     if seuil_min < 0 or seuil_max <= seuil_min:\n         raise ValueError(\"Les seuils doivent vérifier 0 <= seuil_min < seuil_max.\")\n \n-    if quantite == 0:\n+    if quantite <= 0:\n         return \"RUPTURE\"\n     if quantite <= seuil_min:\n         return \"CRITIQUE\""
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_276f15c1",
+      "function": "evaluer_statut_stock",
+      "line": 21,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -18,7 +18,7 @@\n     \"\"\"\n     if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite < 0:\n         raise ValueError(\"La quantité en stock doit être un entier positif ou nul.\")\n-    if seuil_min < 0 or seuil_max <= seuil_min:\n+    if seuil_min <= 0 or seuil_max <= seuil_min:\n         raise ValueError(\"Les seuils doivent vérifier 0 <= seuil_min < seuil_max.\")\n \n     if quantite == 0:"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_e9b04e1b",
+      "function": "calculer_reapprovisionnement",
+      "line": 66,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -63,7 +63,7 @@\n     cible_stock: int = 20,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\"\n-    if seuil_min < 0 or cible_stock <= seuil_min:\n+    if seuil_min <= 0 or cible_stock <= seuil_min:\n         raise ValueError(\"cible_stock doit être strictement supérieur à seuil_min (>= 0).\")\n \n     commandes: dict[str, int] = {}"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_18706c5b",
+      "function": "evaluer_statut_stock",
+      "line": 21,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -18,7 +18,7 @@\n     \"\"\"\n     if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite < 0:\n         raise ValueError(\"La quantité en stock doit être un entier positif ou nul.\")\n-    if seuil_min < 0 or seuil_max <= seuil_min:\n+    if seuil_min < 0 or seuil_max == seuil_min:\n         raise ValueError(\"Les seuils doivent vérifier 0 <= seuil_min < seuil_max.\")\n \n     if quantite == 0:"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_9f3690eb",
+      "function": "evaluer_statut_stock",
+      "line": 26,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -23,7 +23,7 @@\n \n     if quantite == 0:\n         return \"RUPTURE\"\n-    if quantite <= seuil_min:\n+    if quantite == seuil_min:\n         return \"CRITIQUE\"\n     if quantite <= seuil_max:\n         return \"NORMAL\""
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_c248bdee",
+      "function": "ajouter_stock",
+      "line": 38,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -35,7 +35,7 @@\n     cle = sku.strip().upper()\n     if not cle:\n         raise ValueError(\"Le code SKU ne peut pas être vide.\")\n-    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:\n+    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite == 0:\n         raise ValueError(\"La quantité ajoutée doit être un entier strictement positif.\")\n \n     courant = inventaire.get(cle, 0)"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_d78738e6",
+      "function": "calculer_reapprovisionnement",
+      "line": 66,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -63,7 +63,7 @@\n     cible_stock: int = 20,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\"\n-    if seuil_min < 0 or cible_stock <= seuil_min:\n+    if seuil_min < 0 or cible_stock == seuil_min:\n         raise ValueError(\"cible_stock doit être strictement supérieur à seuil_min (>= 0).\")\n \n     commandes: dict[str, int] = {}"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_d9c9c891",
+      "function": "prelever_stock",
+      "line": 51,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -48,7 +48,7 @@\n     cle = sku.strip().upper()\n     if cle not in inventaire:\n         raise KeyError(f\"SKU introuvable dans l'inventaire : {cle}\")\n-    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:\n+    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite < 0:\n         raise ValueError(\"La quantité prélevée doit être un entier strictement positif.\")\n     if quantite > inventaire[cle]:\n         raise ValueError(f\"Stock insuffisant pour {cle} : disponible={inventaire[cle]}, demandé={quantite}\")"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_a925687b",
+      "function": "calculer_reapprovisionnement",
+      "line": 73,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -70,7 +70,7 @@\n     for sku, qte in inventaire.items():\n         if qte < 0:\n             raise ValueError(f\"Stock négatif invalide pour {sku}: {qte}\")\n-        if qte <= seuil_min:\n+        if qte < seuil_min:\n             commandes[sku] = cible_stock - qte\n     return commandes"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_377d30b6",
+      "function": "evaluer_statut_stock",
+      "line": 21,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -18,7 +18,7 @@\n     \"\"\"\n     if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite < 0:\n         raise ValueError(\"La quantité en stock doit être un entier positif ou nul.\")\n-    if seuil_min < 0 or seuil_max <= seuil_min:\n+    if seuil_min < 0 or seuil_max is seuil_min:\n         raise ValueError(\"Les seuils doivent vérifier 0 <= seuil_min < seuil_max.\")\n \n     if quantite == 0:"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_e1a0f815",
+      "function": "evaluer_statut_stock",
+      "line": 26,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -23,7 +23,7 @@\n \n     if quantite == 0:\n         return \"RUPTURE\"\n-    if quantite <= seuil_min:\n+    if quantite is seuil_min:\n         return \"CRITIQUE\"\n     if quantite <= seuil_max:\n         return \"NORMAL\""
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_6838f3ec",
+      "function": "calculer_reapprovisionnement",
+      "line": 66,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -63,7 +63,7 @@\n     cible_stock: int = 20,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\"\n-    if seuil_min < 0 or cible_stock <= seuil_min:\n+    if seuil_min < 0 or cible_stock is seuil_min:\n         raise ValueError(\"cible_stock doit être strictement supérieur à seuil_min (>= 0).\")\n \n     commandes: dict[str, int] = {}"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_d25b9c3b",
+      "function": "prelever_stock",
+      "line": 53,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -50,7 +50,7 @@\n         raise KeyError(f\"SKU introuvable dans l'inventaire : {cle}\")\n     if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:\n         raise ValueError(\"La quantité prélevée doit être un entier strictement positif.\")\n-    if quantite > inventaire[cle]:\n+    if quantite >= inventaire[cle]:\n         raise ValueError(f\"Stock insuffisant pour {cle} : disponible={inventaire[cle]}, demandé={quantite}\")\n \n     inventaire[cle] -= quantite"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_f0a77255",
+      "function": "prelever_stock",
+      "line": 51,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -48,7 +48,7 @@\n     cle = sku.strip().upper()\n     if cle not in inventaire:\n         raise KeyError(f\"SKU introuvable dans l'inventaire : {cle}\")\n-    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:\n+    if isinstance(quantite, bool) and not isinstance(quantite, int) or quantite <= 0:\n         raise ValueError(\"La quantité prélevée doit être un entier strictement positif.\")\n     if quantite > inventaire[cle]:\n         raise ValueError(f\"Stock insuffisant pour {cle} : disponible={inventaire[cle]}, demandé={quantite}\")"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_6ec61dfd",
+      "function": "evaluer_statut_stock",
+      "line": 11,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -8,7 +8,7 @@\n StatutStock = Literal[\"RUPTURE\", \"CRITIQUE\", \"NORMAL\", \"SURSTOCK\"]\n \n \n-def evaluer_statut_stock(quantite: int, seuil_min: int = 5, seuil_max: int = 100) -> StatutStock:\n+def evaluer_statut_stock(quantite: int, seuil_min: int = 6, seuil_max: int = 100) -> StatutStock:\n     \"\"\"Détermine le statut d'un article en stock selon ses seuils.\n \n     - ``quantite == 0`` -> ``\"RUPTURE\"``"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_f707ee6f",
+      "function": "evaluer_statut_stock",
+      "line": 11,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -8,7 +8,7 @@\n StatutStock = Literal[\"RUPTURE\", \"CRITIQUE\", \"NORMAL\", \"SURSTOCK\"]\n \n \n-def evaluer_statut_stock(quantite: int, seuil_min: int = 5, seuil_max: int = 100) -> StatutStock:\n+def evaluer_statut_stock(quantite: int, seuil_min: int = 4, seuil_max: int = 100) -> StatutStock:\n     \"\"\"Détermine le statut d'un article en stock selon ses seuils.\n \n     - ``quantite == 0`` -> ``\"RUPTURE\"``"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_8bc66687",
+      "function": "evaluer_statut_stock",
+      "line": 11,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -8,7 +8,7 @@\n StatutStock = Literal[\"RUPTURE\", \"CRITIQUE\", \"NORMAL\", \"SURSTOCK\"]\n \n \n-def evaluer_statut_stock(quantite: int, seuil_min: int = 5, seuil_max: int = 100) -> StatutStock:\n+def evaluer_statut_stock(quantite: int, seuil_min: int = 5, seuil_max: int = 101) -> StatutStock:\n     \"\"\"Détermine le statut d'un article en stock selon ses seuils.\n \n     - ``quantite == 0`` -> ``\"RUPTURE\"``"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_d9bd54dc",
+      "function": "evaluer_statut_stock",
+      "line": 11,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -8,7 +8,7 @@\n StatutStock = Literal[\"RUPTURE\", \"CRITIQUE\", \"NORMAL\", \"SURSTOCK\"]\n \n \n-def evaluer_statut_stock(quantite: int, seuil_min: int = 5, seuil_max: int = 100) -> StatutStock:\n+def evaluer_statut_stock(quantite: int, seuil_min: int = 5, seuil_max: int = 99) -> StatutStock:\n     \"\"\"Détermine le statut d'un article en stock selon ses seuils.\n \n     - ``quantite == 0`` -> ``\"RUPTURE\"``"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_e6a8f347",
+      "function": "evaluer_statut_stock",
+      "line": 21,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -18,7 +18,7 @@\n     \"\"\"\n     if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite < 0:\n         raise ValueError(\"La quantité en stock doit être un entier positif ou nul.\")\n-    if seuil_min < 0 or seuil_max <= seuil_min:\n+    if seuil_min < 1 or seuil_max <= seuil_min:\n         raise ValueError(\"Les seuils doivent vérifier 0 <= seuil_min < seuil_max.\")\n \n     if quantite == 0:"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_91b3ca68",
+      "function": "ajouter_stock",
+      "line": 38,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -35,7 +35,7 @@\n     cle = sku.strip().upper()\n     if not cle:\n         raise ValueError(\"Le code SKU ne peut pas être vide.\")\n-    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:\n+    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 1:\n         raise ValueError(\"La quantité ajoutée doit être un entier strictement positif.\")\n \n     courant = inventaire.get(cle, 0)"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_4e25b01b",
+      "function": "prelever_stock",
+      "line": 51,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -48,7 +48,7 @@\n     cle = sku.strip().upper()\n     if cle not in inventaire:\n         raise KeyError(f\"SKU introuvable dans l'inventaire : {cle}\")\n-    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:\n+    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 1:\n         raise ValueError(\"La quantité prélevée doit être un entier strictement positif.\")\n     if quantite > inventaire[cle]:\n         raise ValueError(f\"Stock insuffisant pour {cle} : disponible={inventaire[cle]}, demandé={quantite}\")"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_3fb3fbbc",
+      "function": "prelever_stock",
+      "line": 51,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -48,7 +48,7 @@\n     cle = sku.strip().upper()\n     if cle not in inventaire:\n         raise KeyError(f\"SKU introuvable dans l'inventaire : {cle}\")\n-    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:\n+    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= -1:\n         raise ValueError(\"La quantité prélevée doit être un entier strictement positif.\")\n     if quantite > inventaire[cle]:\n         raise ValueError(f\"Stock insuffisant pour {cle} : disponible={inventaire[cle]}, demandé={quantite}\")"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_3089fe1d",
+      "function": "calculer_reapprovisionnement",
+      "line": 62,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -59,7 +59,7 @@\n \n def calculer_reapprovisionnement(\n     inventaire: dict[str, int],\n-    seuil_min: int = 5,\n+    seuil_min: int = 6,\n     cible_stock: int = 20,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\""
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_a97a4023",
+      "function": "calculer_reapprovisionnement",
+      "line": 62,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -59,7 +59,7 @@\n \n def calculer_reapprovisionnement(\n     inventaire: dict[str, int],\n-    seuil_min: int = 5,\n+    seuil_min: int = 4,\n     cible_stock: int = 20,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\""
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_2fdd0626",
+      "function": "calculer_reapprovisionnement",
+      "line": 63,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -60,7 +60,7 @@\n def calculer_reapprovisionnement(\n     inventaire: dict[str, int],\n     seuil_min: int = 5,\n-    cible_stock: int = 20,\n+    cible_stock: int = 21,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\"\n     if seuil_min < 0 or cible_stock <= seuil_min:"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_e3813312",
+      "function": "calculer_reapprovisionnement",
+      "line": 63,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -60,7 +60,7 @@\n def calculer_reapprovisionnement(\n     inventaire: dict[str, int],\n     seuil_min: int = 5,\n-    cible_stock: int = 20,\n+    cible_stock: int = 19,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\"\n     if seuil_min < 0 or cible_stock <= seuil_min:"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_b4c697a1",
+      "function": "calculer_reapprovisionnement",
+      "line": 66,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -63,7 +63,7 @@\n     cible_stock: int = 20,\n ) -> dict[str, int]:\n     \"\"\"Retourne les quantités à commander pour les SKU en rupture ou en seuil critique.\"\"\"\n-    if seuil_min < 0 or cible_stock <= seuil_min:\n+    if seuil_min < 1 or cible_stock <= seuil_min:\n         raise ValueError(\"cible_stock doit être strictement supérieur à seuil_min (>= 0).\")\n \n     commandes: dict[str, int] = {}"
+    },
+    {
+      "module": "src/module_2.py",
+      "mutant_id": "cr_src.module_2_06993446",
+      "function": "calculer_reapprovisionnement",
+      "line": 71,
+      "diff": "--- mutation diff ---\n--- a/src\\module_2.py\n+++ b/src\\module_2.py\n@@ -68,7 +68,7 @@\n \n     commandes: dict[str, int] = {}\n     for sku, qte in inventaire.items():\n-        if qte < 0:\n+        if qte < -1:\n             raise ValueError(f\"Stock négatif invalide pour {sku}: {qte}\")\n         if qte <= seuil_min:\n             commandes[sku] = cible_stock - qte"
+    },
+    {
+      "module": "src/module_1.py",
+      "mutant_id": "cr_src.module_1_f82e5c04",
+      "function": "calculer_remise",
+      "line": 8,
+      "diff": "--- mutation diff ---\n--- a/src\\module_1.py\n+++ b/src\\module_1.py\n@@ -5,7 +5,7 @@\n     Règles : 10 % de remise si quantite >= 10, 20 % si quantite >= 50.\n     Lève ValueError si prix < 0 ou quantite <= 0.\n     \"\"\"\n-    if prix < 0 or quantite <= 0:\n+    if prix <= 0 or quantite <= 0:\n         raise ValueError(\"prix ou quantité invalide\")\n     total = prix * quantite\n     if quantite >= 50:"
+    },
+    {
+      "module": "src/module_1.py",
+      "mutant_id": "cr_src.module_1_18ef4028",
+      "function": "calculer_remise",
+      "line": 8,
+      "diff": "--- mutation diff ---\n--- a/src\\module_1.py\n+++ b/src\\module_1.py\n@@ -5,7 +5,7 @@\n     Règles : 10 % de remise si quantite >= 10, 20 % si quantite >= 50.\n     Lève ValueError si prix < 0 ou quantite <= 0.\n     \"\"\"\n-    if prix < 0 or quantite <= 0:\n+    if prix < 1 or quantite <= 0:\n         raise ValueError(\"prix ou quantité invalide\")\n     total = prix * quantite\n     if quantite >= 50:"
+    },
+    {
+      "module": "src/module_1.py",
+      "mutant_id": "cr_src.module_1_3abd944f",
+      "function": "calculer_remise",
+      "line": 8,
+      "diff": "--- mutation diff ---\n--- a/src\\module_1.py\n+++ b/src\\module_1.py\n@@ -5,7 +5,7 @@\n     Règles : 10 % de remise si quantite >= 10, 20 % si quantite >= 50.\n     Lève ValueError si prix < 0 ou quantite <= 0.\n     \"\"\"\n-    if prix < 0 or quantite <= 0:\n+    if prix < 0 or quantite <= 1:\n         raise ValueError(\"prix ou quantité invalide\")\n     total = prix * quantite\n     if quantite >= 50:"
+    },
+    {
+      "module": "src/comptes.py",
+      "mutant_id": "cr_src.comptes_c1e4200c",
+      "function": "consulter_solde",
+      "line": 68,
+      "diff": "--- mutation diff ---\n--- a/src\\comptes.py\n+++ b/src\\comptes.py\n@@ -65,7 +65,7 @@\n     if not isinstance(compte, dict):\n         raise ValueError(\"Compte invalide.\")\n \n-    if not compte.get(\"actif\", False):\n+    if not compte.get(\"actif\", True):\n         raise ValueError(\"Le compte est désactivé.\")\n \n     if \"solde\" not in compte:"
+    },
+    {
+      "module": "src/comptes.py",
+      "mutant_id": "cr_src.comptes_fd831700",
+      "function": "activer_compte",
+      "line": 47,
+      "diff": "--- mutation diff ---\n--- a/src\\comptes.py\n+++ b/src\\comptes.py\n@@ -44,7 +44,7 @@\n def activer_compte(compte: dict[str, Any]) -> None:\n     \"\"\"Active un compte bancaire.\"\"\"\n \n-    if not isinstance(compte, dict) or \"actif\" not in compte:\n+    if not isinstance(compte, dict) and \"actif\" not in compte:\n         raise ValueError(\"Compte invalide.\")\n \n     compte[\"actif\"] = True"
+    },
+    {
+      "module": "src/comptes.py",
+      "mutant_id": "cr_src.comptes_497c0ce8",
+      "function": "creer_compte",
+      "line": 18,
+      "diff": "--- mutation diff ---\n--- a/src\\comptes.py\n+++ b/src\\comptes.py\n@@ -15,7 +15,7 @@\n def creer_compte(\n     numero: str,\n     titulaire: str,\n-    solde_initial: float = 0\n+    solde_initial: float = 1\n ) -> dict[str, Any]:\n     \"\"\"Crée un compte bancaire avec un solde initial.\"\"\""
+    },
+    {
+      "module": "src/comptes.py",
+      "mutant_id": "cr_src.comptes_d7e4ee0b",
+      "function": "creer_compte",
+      "line": 18,
+      "diff": "--- mutation diff ---\n--- a/src\\comptes.py\n+++ b/src\\comptes.py\n@@ -15,7 +15,7 @@\n def creer_compte(\n     numero: str,\n     titulaire: str,\n-    solde_initial: float = 0\n+    solde_initial: float = -1\n ) -> dict[str, Any]:\n     \"\"\"Crée un compte bancaire avec un solde initial.\"\"\""
+    },
+    {
+      "module": "src/comptes.py",
+      "mutant_id": "cr_src.comptes_61bb2195",
+      "function": "creer_compte",
+      "line": 33,
+      "diff": "--- mutation diff ---\n--- a/src\\comptes.py\n+++ b/src\\comptes.py\n@@ -30,7 +30,7 @@\n     except (InvalidOperation, ValueError):\n         raise ValueError(\"Le solde initial doit être un nombre valide.\")\n \n-    if not solde.is_finite() or solde < 0:\n+    if not solde.is_finite() or solde < -1:\n         raise ValueError(\"Le solde initial doit être positif ou nul.\")\n \n     return {"
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_ae29c7d5",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n - coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_7985af78",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n / coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_be483f51",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n // coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_a969e155",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n % coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_86d11fea",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n ** coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_dd5ac40a",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n >> coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_ee8008f2",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n << coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_00e6a610",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n | coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_a868fdc4",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n & coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_7e9c37f0",
-      "function": "calculer_moyenne_ponderee",
-      "line": 32,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n ^ coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_3bb53e0c",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee + somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_425e8937",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee - somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_9bf038c6",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee * somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_9dd936af",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee // somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_d3586c68",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee % somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_43447b9c",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee ** somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_baa0fbdd",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee >> somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_389dd7c4",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee << somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_f85bdb58",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee | somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_89d8b3c6",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee & somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_5c94bae3",
-      "function": "calculer_moyenne_ponderee",
-      "line": 37,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee ^ somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_3d15958b",
-      "function": "calculer_moyenne_ponderee",
-      "line": 23,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) == len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_eca8e25a",
-      "function": "calculer_moyenne_ponderee",
-      "line": 23,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) < len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_2e4b0fff",
-      "function": "calculer_moyenne_ponderee",
-      "line": 23,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) <= len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_d424a8fe",
+      "mutant_id": "cr_src.notes_7a281ffb",
       "function": "calculer_moyenne_ponderee",
       "line": 23,
       "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) > len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_c934ed51",
-      "function": "calculer_moyenne_ponderee",
-      "line": 23,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) >= len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_97df62eb",
-      "function": "calculer_moyenne_ponderee",
-      "line": 23,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) is len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_26e2fd3e",
+      "mutant_id": "cr_src.notes_a8512ad0",
       "function": "calculer_moyenne_ponderee",
       "line": 23,
       "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) is not len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_42964f9f",
-      "function": "valider_note",
-      "line": 12,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -9,7 +9,7 @@\n     \"\"\"Vérifie qu'une note est comprise entre 0.0 et 20.0 inclus.\"\"\"\n     if isinstance(note, bool) or not isinstance(note, (int, float)):\n         raise TypeError(\"La note doit être un nombre.\")\n-    if note < 0.0 or note > 20.0:\n+    if note == 0.0 or note > 20.0:\n         raise ValueError(\"La note doit être comprise entre 0 et 20.\")\n     return float(note)"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_34cc6eaa",
+      "mutant_id": "cr_src.notes_2227fe10",
       "function": "calculer_moyenne_ponderee",
       "line": 30,
       "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff == 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_b7b6fd29",
-      "function": "determiner_mention",
-      "line": 50,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -47,7 +47,7 @@\n     - ``>= 16`` : ``\"Très bien\"``\n     \"\"\"\n     m = valider_note(moyenne)\n-    if m < 10.0:\n+    if m == 10.0:\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_e49274e7",
-      "function": "determiner_mention",
-      "line": 52,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -49,7 +49,7 @@\n     m = valider_note(moyenne)\n     if m < 10.0:\n         return \"Ajourné\"\n-    if m < 12.0:\n+    if m == 12.0:\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_d61f2e07",
-      "function": "determiner_mention",
-      "line": 54,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -51,7 +51,7 @@\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\"\n-    if m < 14.0:\n+    if m == 14.0:\n         return \"Assez bien\"\n     if m < 16.0:\n         return \"Bien\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_a0f0e5a9",
-      "function": "determiner_mention",
-      "line": 56,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -53,7 +53,7 @@\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\"\n-    if m < 16.0:\n+    if m == 16.0:\n         return \"Bien\"\n     return \"Très bien\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_c97d9872",
-      "function": "verifier_admission",
-      "line": 79,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -76,7 +76,7 @@\n         raise ValueError(\"La liste des notes d'UE ne peut pas être vide.\")\n \n     for note in notes_ue:\n-        if valider_note(note) < seuil:\n+        if valider_note(note) == seuil:\n             return False, \"Note éliminatoire détectée\"\n \n     if moy < 10.0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_4de19f33",
-      "function": "verifier_admission",
-      "line": 82,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -79,7 +79,7 @@\n         if valider_note(note) < seuil:\n             return False, \"Note éliminatoire détectée\"\n \n-    if moy < 10.0:\n+    if moy == 10.0:\n         return False, \"Moyenne insuffisante\"\n     return True, f\"Admis ({determiner_mention(moy)})\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_61073494",
-      "function": "valider_note",
-      "line": 12,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -9,7 +9,7 @@\n     \"\"\"Vérifie qu'une note est comprise entre 0.0 et 20.0 inclus.\"\"\"\n     if isinstance(note, bool) or not isinstance(note, (int, float)):\n         raise TypeError(\"La note doit être un nombre.\")\n-    if note < 0.0 or note > 20.0:\n+    if note != 0.0 or note > 20.0:\n         raise ValueError(\"La note doit être comprise entre 0 et 20.\")\n     return float(note)"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_5c54c192",
-      "function": "calculer_moyenne_ponderee",
-      "line": 30,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff != 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_e42cb9ed",
-      "function": "determiner_mention",
-      "line": 50,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -47,7 +47,7 @@\n     - ``>= 16`` : ``\"Très bien\"``\n     \"\"\"\n     m = valider_note(moyenne)\n-    if m < 10.0:\n+    if m != 10.0:\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_492ac2f0",
-      "function": "determiner_mention",
-      "line": 52,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -49,7 +49,7 @@\n     m = valider_note(moyenne)\n     if m < 10.0:\n         return \"Ajourné\"\n-    if m < 12.0:\n+    if m != 12.0:\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_2652c3d3",
-      "function": "determiner_mention",
-      "line": 54,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -51,7 +51,7 @@\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\"\n-    if m < 14.0:\n+    if m != 14.0:\n         return \"Assez bien\"\n     if m < 16.0:\n         return \"Bien\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_9e927f00",
+      "mutant_id": "cr_src.notes_d3692f08",
       "function": "determiner_mention",
       "line": 56,
       "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -53,7 +53,7 @@\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\"\n-    if m < 16.0:\n+    if m != 16.0:\n         return \"Bien\"\n     return \"Très bien\""
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_e745b08c",
-      "function": "verifier_admission",
-      "line": 79,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -76,7 +76,7 @@\n         raise ValueError(\"La liste des notes d'UE ne peut pas être vide.\")\n \n     for note in notes_ue:\n-        if valider_note(note) < seuil:\n+        if valider_note(note) != seuil:\n             return False, \"Note éliminatoire détectée\"\n \n     if moy < 10.0:"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_8c97156f",
-      "function": "verifier_admission",
-      "line": 82,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -79,7 +79,7 @@\n         if valider_note(note) < seuil:\n             return False, \"Note éliminatoire détectée\"\n \n-    if moy < 10.0:\n+    if moy != 10.0:\n         return False, \"Moyenne insuffisante\"\n     return True, f\"Admis ({determiner_mention(moy)})\""
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_36d1e01a",
-      "function": "valider_note",
-      "line": 12,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -9,7 +9,7 @@\n     \"\"\"Vérifie qu'une note est comprise entre 0.0 et 20.0 inclus.\"\"\"\n     if isinstance(note, bool) or not isinstance(note, (int, float)):\n         raise TypeError(\"La note doit être un nombre.\")\n-    if note < 0.0 or note > 20.0:\n+    if note <= 0.0 or note > 20.0:\n         raise ValueError(\"La note doit être comprise entre 0 et 20.\")\n     return float(note)"
-    },
-    {
-      "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_05298bff",
+      "mutant_id": "cr_src.notes_d0018bed",
       "function": "calculer_moyenne_ponderee",
       "line": 30,
       "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff <= 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_fdf9ff21",
-      "function": "determiner_mention",
-      "line": 50,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -47,7 +47,7 @@\n     - ``>= 16`` : ``\"Très bien\"``\n     \"\"\"\n     m = valider_note(moyenne)\n-    if m < 10.0:\n+    if m <= 10.0:\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\""
+      "mutant_id": "cr_src.notes_249dbf62",
+      "function": "verifier_admission",
+      "line": 79,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -76,7 +76,7 @@\n         raise ValueError(\"La liste des notes d'UE ne peut pas être vide.\")\n \n     for note in notes_ue:\n-        if valider_note(note) < seuil:\n+        if valider_note(note) <= seuil:\n             return False, \"Note éliminatoire détectée\"\n \n     if moy < 10.0:"
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_812937d4",
-      "function": "determiner_mention",
-      "line": 52,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -49,7 +49,7 @@\n     m = valider_note(moyenne)\n     if m < 10.0:\n         return \"Ajourné\"\n-    if m < 12.0:\n+    if m <= 12.0:\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\""
+      "mutant_id": "cr_src.notes_caca8629",
+      "function": "verifier_admission",
+      "line": 82,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -79,7 +79,7 @@\n         if valider_note(note) < seuil:\n             return False, \"Note éliminatoire détectée\"\n \n-    if moy < 10.0:\n+    if moy <= 10.0:\n         return False, \"Moyenne insuffisante\"\n     return True, f\"Admis ({determiner_mention(moy)})\""
     },
     {
       "module": "src/notes.py",
-      "mutant_id": "cr_src.notes_91407d39",
-      "function": "determiner_mention",
-      "line": 54,
-      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -51,7 +51,7 @@\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\"\n-    if m < 14.0:\n+    if m <= 14.0:\n         return \"Assez bien\"\n     if m < 16.0:\n         return \"Bien\""
+      "mutant_id": "cr_src.notes_d7d0d7cf",
+      "function": "calculer_moyenne_ponderee",
+      "line": 35,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -32,7 +32,7 @@\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff\n \n-    if somme_coeffs <= 0:\n+    if somme_coeffs == 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n     return round(somme_ponderee / somme_coeffs, 2)"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_5e209433",
+      "function": "calculer_moyenne_ponderee",
+      "line": 30,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) and coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_1c0a0d76",
+      "function": "calculer_moyenne_ponderee",
+      "line": 30,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff < 1:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_59cfd9b6",
+      "function": "calculer_moyenne_ponderee",
+      "line": 30,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff < -1:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_0a1b50f5",
+      "function": "calculer_moyenne_ponderee",
+      "line": 35,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -32,7 +32,7 @@\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff\n \n-    if somme_coeffs <= 0:\n+    if somme_coeffs <= 1:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n     return round(somme_ponderee / somme_coeffs, 2)"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_cc81a4f0",
+      "function": "verifier_admission",
+      "line": 64,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -61,7 +61,7 @@\n def verifier_admission(\n     moyenne_generale: float,\n     notes_ue: Sequence[float],\n-    seuil_eliminatoire: float = 7.0,\n+    seuil_eliminatoire: float = 8.0,\n ) -> tuple[bool, str]:\n     \"\"\"Vérifie l'admission d'un étudiant selon sa moyenne et ses notes d'UE."
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_f9f9df78",
+      "function": "verifier_admission",
+      "line": 82,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -79,7 +79,7 @@\n         if valider_note(note) < seuil:\n             return False, \"Note éliminatoire détectée\"\n \n-    if moy < 10.0:\n+    if moy < 11.0:\n         return False, \"Moyenne insuffisante\"\n     return True, f\"Admis ({determiner_mention(moy)})\""
     }
   ]
 }
