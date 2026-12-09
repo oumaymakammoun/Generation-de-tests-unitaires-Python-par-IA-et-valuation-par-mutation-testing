@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "20261209T073911Z",
+  "tag": "gen_G-v2_module_1_run1_try1",
+  "metadata": {
+    "mode": "generate",
+    "module_name": "module_1",
+    "variant": "G-v2",
+    "run": 1,
+    "attempt": 1
+  },
+  "prompt": "Tu es un ingénieur QA expert en tests unitaires Python (`pytest`) et en mutation testing (`mutmut`).\nTa mission est de générer une suite de tests unitaires rigoureuse et à fort pouvoir de détection de défauts pour le module `module_1` (`src/module_1.py`).\n\nRègles impératives de conception des tests :\n1. Spécification : appuie-toi sur les docstrings et annotations de type comme contrat fonctionnel (ne recopie pas aveuglément un comportement potentiellement buggé).\n2. Couverture et mutation :\n   - Teste les cas nominaux, les cas limites exacts aux frontières (ex: `0`, `-1`, seuils exacts `==`, `<` vs `<=`), et les branches conditionnelles (`if`/`else`).\n   - Teste toutes les exceptions attendues avec `pytest.raises(...)` et vérifie le type d'exception.\n   - Écris des assertions fortes et précises (évite `assert res is not None` si tu peux vérifier la valeur exacte ou les champs du dictionnaire).\n   - Pour les flottants, utilise `pytest.approx(...)`. Pour `Decimal`, compare avec `Decimal(\"...\")`.\n3. Qualité pytest :\n   - Chaque test doit être indépendant, déterministe, sans effet de bord global, sans balises markdown dans le champ `code`.\n   - Chaque fonction doit commencer par `test_` et avoir un nom explicite.\n   - Inclus tous les imports nécessaires dans `imports`.\n\nExemple de bon test attendu :\n```python\ndef test_calculer_remise_seuil_exact_10():\n    assert calculer_remise(20.0, 10) == pytest.approx(180.0)\n```\n\nCode source avec docstrings et annotations de type :\n```python\n# src/module_1.py\ndef calculer_remise(prix: float, quantite: int) -> float:\n    \"\"\"Retourne le prix total après remise.\n\n    Règles : 10 % de remise si quantite >= 10, 20 % si quantite >= 50.\n    Lève ValueError si prix < 0 ou quantite <= 0.\n    \"\"\"\n    if prix < 0 or quantite <= 0:\n        raise ValueError(\"prix ou quantité invalide\")\n    total = prix * quantite\n    if quantite >= 50:\n        return total * 0.8\n    if quantite >= 10:\n        return total * 0.9\n    return total\n\n```\n\nRéponds UNIQUEMENT avec un objet JSON valide (sans texte avant/après) respectant strictement ce schéma :\n{\n  \"module_name\": \"module_1\",\n  \"imports\": [\"import pytest\", \"from src.module_1 import ...\"],\n  \"tests\": [\n    {\n      \"name\": \"test_...\",\n      \"target_function\": \"nom_fonction\",\n      \"objective\": \"Cas nominal / frontière / erreur vérifié\",\n      \"code\": \"def test_...():\\n    ...\"\n    }\n  ]\n}\n",
+  "response": {
+    "provider": "mock",
+    "model": "mock-expert-v1",
+    "raw_text": "{\"module_name\": \"module_1\", \"imports\": [\"import pytest\", \"from src.module_1 import calculer_remise\"], \"tests\": [{\"name\": \"test_calculer_remise_seuil_10\", \"target_function\": \"calculer_remise\", \"objective\": \"Vérifier la remise de 10% exactement au seuil quantite == 10.\", \"code\": \"def test_calculer_remise_seuil_10():\\n    assert calculer_remise(10.0, 10) == pytest.approx(90.0)\\n\"}]}",
+    "prompt_tokens": 342,
+    "completion_tokens": 34,
+    "total_tokens": 376,
+    "duration_seconds": 0.0,
+    "raw_file": null,
+    "replayed": false
+  }
+}
