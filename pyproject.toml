@@ -6,16 +6,8 @@ requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["tests_smoke", "tests_generated"]
-addopts = "-ra"
-
-[tool.coverage.run]
-branch = true
-source = ["src"]
-
-[tool.coverage.report]
-show_missing = true
+testpaths = ["tests_smoke"]
 
 [tool.mutmut]
 paths_to_mutate = ["src/"]
-tests_dir = ["tests_generated/v0/"]
+tests_dir = ["tests_smoke/"]

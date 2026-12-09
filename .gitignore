@@ -1,1 +1,27 @@
+# --- Secrets (jamais dans Git) ---
+.env
+.env.*
+!.env.example
 
+# --- Environnement virtuel et caches Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# --- Mesures (couverture et mutation testing) ---
+.coverage
+coverage.xml
+htmlcov/
+.mutmut-cache
+mutants/
+
+# --- Editeurs et systeme ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Journaux ---
+*.log

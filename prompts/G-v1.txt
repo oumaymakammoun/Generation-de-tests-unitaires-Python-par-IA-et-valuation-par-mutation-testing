@@ -1,1 +1,20 @@
+Génère des tests unitaires pytest pour le module Python `{module_name}` (`{module_path}`).
 
+Voici le code source du module :
+```python
+{source_code}
+```
+
+Réponds UNIQUEMENT avec un objet JSON valide respectant strictement cette structure :
+{{
+  "module_name": "{module_name}",
+  "imports": ["import pytest", "from src.{module_name} import ..."],
+  "tests": [
+    {{
+      "name": "test_...",
+      "target_function": "nom_fonction",
+      "objective": "Description courte du test",
+      "code": "def test_...():\n    ..."
+    }}
+  ]
+}}
