@@ -1,51 +1,51 @@
 mutant_id,module,function,line,mutation_type,categorie,exemple_commentaire
-cr_src.module_2_2fc27e23,src/module_2.py,evaluer_statut_stock,24,core/ReplaceComparisonOperator_Eq_LtE,A_CLASSER,
-cr_src.module_2_276f15c1,src/module_2.py,evaluer_statut_stock,21,core/ReplaceComparisonOperator_Lt_LtE,A_CLASSER,
-cr_src.module_2_e9b04e1b,src/module_2.py,calculer_reapprovisionnement,66,core/ReplaceComparisonOperator_Lt_LtE,A_CLASSER,
-cr_src.module_2_18706c5b,src/module_2.py,evaluer_statut_stock,21,core/ReplaceComparisonOperator_LtE_Eq,A_CLASSER,
-cr_src.module_2_9f3690eb,src/module_2.py,evaluer_statut_stock,26,core/ReplaceComparisonOperator_LtE_Eq,A_CLASSER,
-cr_src.module_2_c248bdee,src/module_2.py,ajouter_stock,38,core/ReplaceComparisonOperator_LtE_Eq,A_CLASSER,
-cr_src.module_2_d78738e6,src/module_2.py,calculer_reapprovisionnement,66,core/ReplaceComparisonOperator_LtE_Eq,A_CLASSER,
-cr_src.module_2_d9c9c891,src/module_2.py,prelever_stock,51,core/ReplaceComparisonOperator_LtE_Lt,A_CLASSER,
-cr_src.module_2_a925687b,src/module_2.py,calculer_reapprovisionnement,73,core/ReplaceComparisonOperator_LtE_Lt,A_CLASSER,
-cr_src.module_2_377d30b6,src/module_2.py,evaluer_statut_stock,21,core/ReplaceComparisonOperator_LtE_Is,A_CLASSER,
-cr_src.module_2_e1a0f815,src/module_2.py,evaluer_statut_stock,26,core/ReplaceComparisonOperator_LtE_Is,A_CLASSER,
-cr_src.module_2_6838f3ec,src/module_2.py,calculer_reapprovisionnement,66,core/ReplaceComparisonOperator_LtE_Is,A_CLASSER,
-cr_src.module_2_d25b9c3b,src/module_2.py,prelever_stock,53,core/ReplaceComparisonOperator_Gt_GtE,A_CLASSER,
-cr_src.module_2_f0a77255,src/module_2.py,prelever_stock,51,core/ReplaceOrWithAnd,A_CLASSER,
-cr_src.module_2_6ec61dfd,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_f707ee6f,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_8bc66687,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_d9bd54dc,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_e6a8f347,src/module_2.py,evaluer_statut_stock,21,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_91b3ca68,src/module_2.py,ajouter_stock,38,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_4e25b01b,src/module_2.py,prelever_stock,51,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_3fb3fbbc,src/module_2.py,prelever_stock,51,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_3089fe1d,src/module_2.py,calculer_reapprovisionnement,62,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_a97a4023,src/module_2.py,calculer_reapprovisionnement,62,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_2fdd0626,src/module_2.py,calculer_reapprovisionnement,63,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_e3813312,src/module_2.py,calculer_reapprovisionnement,63,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_b4c697a1,src/module_2.py,calculer_reapprovisionnement,66,core/NumberReplacer,A_CLASSER,
-cr_src.module_2_06993446,src/module_2.py,calculer_reapprovisionnement,71,core/NumberReplacer,A_CLASSER,
-cr_src.module_1_f82e5c04,src/module_1.py,calculer_remise,8,core/ReplaceComparisonOperator_Lt_LtE,A_CLASSER,
-cr_src.module_1_18ef4028,src/module_1.py,calculer_remise,8,core/NumberReplacer,A_CLASSER,
-cr_src.module_1_3abd944f,src/module_1.py,calculer_remise,8,core/NumberReplacer,A_CLASSER,
-cr_src.comptes_c1e4200c,src/comptes.py,consulter_solde,68,core/ReplaceFalseWithTrue,A_CLASSER,
-cr_src.comptes_fd831700,src/comptes.py,activer_compte,47,core/ReplaceOrWithAnd,A_CLASSER,
-cr_src.comptes_497c0ce8,src/comptes.py,creer_compte,18,core/NumberReplacer,A_CLASSER,
-cr_src.comptes_d7e4ee0b,src/comptes.py,creer_compte,18,core/NumberReplacer,A_CLASSER,
-cr_src.comptes_61bb2195,src/comptes.py,creer_compte,33,core/NumberReplacer,A_CLASSER,
-cr_src.notes_7a281ffb,src/notes.py,calculer_moyenne_ponderee,23,core/ReplaceComparisonOperator_NotEq_Gt,A_CLASSER,
-cr_src.notes_a8512ad0,src/notes.py,calculer_moyenne_ponderee,23,core/ReplaceComparisonOperator_NotEq_IsNot,A_CLASSER,
-cr_src.notes_2227fe10,src/notes.py,calculer_moyenne_ponderee,30,core/ReplaceComparisonOperator_Lt_Eq,A_CLASSER,
-cr_src.notes_d3692f08,src/notes.py,determiner_mention,56,core/ReplaceComparisonOperator_Lt_NotEq,A_CLASSER,
-cr_src.notes_d0018bed,src/notes.py,calculer_moyenne_ponderee,30,core/ReplaceComparisonOperator_Lt_LtE,A_CLASSER,
-cr_src.notes_249dbf62,src/notes.py,verifier_admission,79,core/ReplaceComparisonOperator_Lt_LtE,A_CLASSER,
-cr_src.notes_caca8629,src/notes.py,verifier_admission,82,core/ReplaceComparisonOperator_Lt_LtE,A_CLASSER,
-cr_src.notes_d7d0d7cf,src/notes.py,calculer_moyenne_ponderee,35,core/ReplaceComparisonOperator_LtE_Eq,A_CLASSER,
-cr_src.notes_5e209433,src/notes.py,calculer_moyenne_ponderee,30,core/ReplaceOrWithAnd,A_CLASSER,
-cr_src.notes_1c0a0d76,src/notes.py,calculer_moyenne_ponderee,30,core/NumberReplacer,A_CLASSER,
-cr_src.notes_59cfd9b6,src/notes.py,calculer_moyenne_ponderee,30,core/NumberReplacer,A_CLASSER,
-cr_src.notes_0a1b50f5,src/notes.py,calculer_moyenne_ponderee,35,core/NumberReplacer,A_CLASSER,
-cr_src.notes_cc81a4f0,src/notes.py,verifier_admission,64,core/NumberReplacer,A_CLASSER,
-cr_src.notes_f9f9df78,src/notes.py,verifier_admission,82,core/NumberReplacer,A_CLASSER,
+cr_src.module_2_2fc27e23,src/module_2.py,evaluer_statut_stock,24,core/ReplaceComparisonOperator_Eq_LtE,equivalent,"EXEMPLE 1 (Equivalent) : quantite < 0 lève déjà ValueError ligne 19, donc == 0 et <= 0 sont sémantiquement identiques."
+cr_src.module_2_276f15c1,src/module_2.py,evaluer_statut_stock,21,core/ReplaceComparisonOperator_Lt_LtE,cas_limite_oublie,Borne seuil_min == 0 non testée (couverture 100% mais valeur limite 0 absente).
+cr_src.module_2_e9b04e1b,src/module_2.py,calculer_reapprovisionnement,66,core/ReplaceComparisonOperator_Lt_LtE,cas_limite_oublie,Borne seuil_min == 0 non testée dans calculer_reapprovisionnement.
+cr_src.module_2_18706c5b,src/module_2.py,evaluer_statut_stock,21,core/ReplaceComparisonOperator_LtE_Eq,cas_limite_oublie,Cas seuil_max < seuil_min non testé (seul seuil_max == seuil_min testé).
+cr_src.module_2_9f3690eb,src/module_2.py,evaluer_statut_stock,26,core/ReplaceComparisonOperator_LtE_Eq,cas_limite_oublie,"Seules les valeurs 0 et seuil_min testées, pas 0 < quantite < seuil_min."
+cr_src.module_2_c248bdee,src/module_2.py,ajouter_stock,38,core/ReplaceComparisonOperator_LtE_Eq,cas_limite_oublie,Cas quantite < 0 non testé dans ajouter_stock (seul 0 testé).
+cr_src.module_2_d78738e6,src/module_2.py,calculer_reapprovisionnement,66,core/ReplaceComparisonOperator_LtE_Eq,cas_limite_oublie,Cas cible_stock < seuil_min non testé.
+cr_src.module_2_d9c9c891,src/module_2.py,prelever_stock,51,core/ReplaceComparisonOperator_LtE_Lt,cas_limite_oublie,Cas quantite == 0 non testé dans prelever_stock.
+cr_src.module_2_a925687b,src/module_2.py,calculer_reapprovisionnement,73,core/ReplaceComparisonOperator_LtE_Lt,cas_limite_oublie,EXEMPLE 2 (Couverture 100% mais mutant survivant) : qte == seuil_min non testé ; la branche True est couverte par qte < seuil_min.
+cr_src.module_2_377d30b6,src/module_2.py,evaluer_statut_stock,21,core/ReplaceComparisonOperator_LtE_Is,cas_limite_oublie,Cas seuil_max < seuil_min non testé.
+cr_src.module_2_e1a0f815,src/module_2.py,evaluer_statut_stock,26,core/ReplaceComparisonOperator_LtE_Is,cas_limite_oublie,Cas 0 < quantite < seuil_min non testé.
+cr_src.module_2_6838f3ec,src/module_2.py,calculer_reapprovisionnement,66,core/ReplaceComparisonOperator_LtE_Is,cas_limite_oublie,Cas cible_stock < seuil_min non testé.
+cr_src.module_2_d25b9c3b,src/module_2.py,prelever_stock,53,core/ReplaceComparisonOperator_Gt_GtE,cas_limite_oublie,Prélèvement exact de tout le stock (quantite == inventaire[cle]) non testé.
+cr_src.module_2_f0a77255,src/module_2.py,prelever_stock,51,core/ReplaceOrWithAnd,branche_non_testee,"Garde booléenne isinstance(True, bool) non testée dans prelever_stock."
+cr_src.module_2_6ec61dfd,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,assertion_trop_faible,Appel avec seuil_min par défaut (5) à la frontière 5/6 non vérifié.
+cr_src.module_2_f707ee6f,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,assertion_trop_faible,Appel avec seuil_min par défaut (5) à la frontière 4/5 non vérifié.
+cr_src.module_2_8bc66687,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,assertion_trop_faible,Appel avec seuil_max par défaut (100) à la frontière 100/101 non vérifié.
+cr_src.module_2_d9bd54dc,src/module_2.py,evaluer_statut_stock,11,core/NumberReplacer,assertion_trop_faible,Appel avec seuil_max par défaut (100) à la frontière 99/100 non vérifié.
+cr_src.module_2_e6a8f347,src/module_2.py,evaluer_statut_stock,21,core/NumberReplacer,cas_limite_oublie,Borne seuil_min == 0 non testée.
+cr_src.module_2_91b3ca68,src/module_2.py,ajouter_stock,38,core/NumberReplacer,cas_limite_oublie,Borne quantite == 1 non testée dans ajouter_stock.
+cr_src.module_2_4e25b01b,src/module_2.py,prelever_stock,51,core/NumberReplacer,cas_limite_oublie,Borne quantite == 1 non testée dans prelever_stock.
+cr_src.module_2_3fb3fbbc,src/module_2.py,prelever_stock,51,core/NumberReplacer,cas_limite_oublie,Borne quantite == 0 non testée dans prelever_stock.
+cr_src.module_2_3089fe1d,src/module_2.py,calculer_reapprovisionnement,62,core/NumberReplacer,assertion_trop_faible,Valeur par défaut seuil_min=5 non vérifiée à la frontière.
+cr_src.module_2_a97a4023,src/module_2.py,calculer_reapprovisionnement,62,core/NumberReplacer,assertion_trop_faible,Valeur par défaut seuil_min=5 non vérifiée à la frontière.
+cr_src.module_2_2fdd0626,src/module_2.py,calculer_reapprovisionnement,63,core/NumberReplacer,assertion_trop_faible,Valeur par défaut cible_stock=20 non vérifiée sur le résultat exact.
+cr_src.module_2_e3813312,src/module_2.py,calculer_reapprovisionnement,63,core/NumberReplacer,assertion_trop_faible,Valeur par défaut cible_stock=20 non vérifiée sur le résultat exact.
+cr_src.module_2_b4c697a1,src/module_2.py,calculer_reapprovisionnement,66,core/NumberReplacer,cas_limite_oublie,Borne seuil_min == 0 non testée.
+cr_src.module_2_06993446,src/module_2.py,calculer_reapprovisionnement,71,core/NumberReplacer,cas_limite_oublie,Stock négatif qte == -1 non testé.
+cr_src.module_1_f82e5c04,src/module_1.py,calculer_remise,8,core/ReplaceComparisonOperator_Lt_LtE,cas_limite_oublie,Prix == 0 non testé dans calculer_remise.
+cr_src.module_1_18ef4028,src/module_1.py,calculer_remise,8,core/NumberReplacer,cas_limite_oublie,Prix entre 0 et 1 (ex: 0.5) non testé.
+cr_src.module_1_3abd944f,src/module_1.py,calculer_remise,8,core/NumberReplacer,cas_limite_oublie,Quantité == 1 non testée.
+cr_src.comptes_c1e4200c,src/comptes.py,consulter_solde,68,core/ReplaceFalseWithTrue,branche_non_testee,Dictionnaire compte sans clé 'actif' jamais testé.
+cr_src.comptes_fd831700,src/comptes.py,activer_compte,47,core/ReplaceOrWithAnd,branche_non_testee,Cas dict sans clé 'actif' non testé dans activer_compte.
+cr_src.comptes_497c0ce8,src/comptes.py,creer_compte,18,core/NumberReplacer,assertion_trop_faible,Création de compte avec solde_initial par défaut (0) non assertée sur la valeur 0.
+cr_src.comptes_d7e4ee0b,src/comptes.py,creer_compte,18,core/NumberReplacer,assertion_trop_faible,Création de compte avec solde_initial par défaut (0) non assertée.
+cr_src.comptes_61bb2195,src/comptes.py,creer_compte,33,core/NumberReplacer,cas_limite_oublie,Solde initial entre -1 et 0 (ex: -0.5) non testé.
+cr_src.notes_7a281ffb,src/notes.py,calculer_moyenne_ponderee,23,core/ReplaceComparisonOperator_NotEq_Gt,cas_limite_oublie,Cas len(notes) < len(coefficients) non testé (seul > testé).
+cr_src.notes_a8512ad0,src/notes.py,calculer_moyenne_ponderee,23,core/ReplaceComparisonOperator_NotEq_IsNot,equivalent,"Pour de petites listes, len() retourne un petit entier interné en CPython (== et is identiques)."
+cr_src.notes_2227fe10,src/notes.py,calculer_moyenne_ponderee,30,core/ReplaceComparisonOperator_Lt_Eq,cas_limite_oublie,Coefficient négatif non testé (seul coeff == 0 testé).
+cr_src.notes_d3692f08,src/notes.py,determiner_mention,56,core/ReplaceComparisonOperator_Lt_NotEq,cas_limite_oublie,"EXEMPLE 3 (Couverture 100% mais mutant survivant) : moyenne > 16.0 (ex: 18.0) non testée, seul == 16.0 testé ; m < 16.0 muté en m != 16.0 survit."
+cr_src.notes_d0018bed,src/notes.py,calculer_moyenne_ponderee,30,core/ReplaceComparisonOperator_Lt_LtE,cas_limite_oublie,Coefficient nul (0.0) valide non testé avec un autre coeff > 0.
+cr_src.notes_249dbf62,src/notes.py,verifier_admission,79,core/ReplaceComparisonOperator_Lt_LtE,cas_limite_oublie,Note exactement égale au seuil éliminatoire (7.0) non testée.
+cr_src.notes_caca8629,src/notes.py,verifier_admission,82,core/ReplaceComparisonOperator_Lt_LtE,cas_limite_oublie,Moyenne exactement égale à 10.0 avec notes >= seuil non testée.
+cr_src.notes_d7d0d7cf,src/notes.py,calculer_moyenne_ponderee,35,core/ReplaceComparisonOperator_LtE_Eq,equivalent,"Chaque coeff < 0 lève déjà ValueError ligne 31, donc somme_coeffs <= 0 équivaut à == 0."
+cr_src.notes_5e209433,src/notes.py,calculer_moyenne_ponderee,30,core/ReplaceOrWithAnd,branche_non_testee,Garde booléenne sur coefficient (True/False) non testée.
+cr_src.notes_1c0a0d76,src/notes.py,calculer_moyenne_ponderee,30,core/NumberReplacer,cas_limite_oublie,Coefficient entre 0 et 1 (ex: 0.5) non testé.
+cr_src.notes_59cfd9b6,src/notes.py,calculer_moyenne_ponderee,30,core/NumberReplacer,cas_limite_oublie,Coefficient entre -1 et 0 (ex: -0.5) non testé.
+cr_src.notes_0a1b50f5,src/notes.py,calculer_moyenne_ponderee,35,core/NumberReplacer,cas_limite_oublie,Somme des coefficients entre 0 et 1 (ex: 0.5) non testée.
+cr_src.notes_cc81a4f0,src/notes.py,verifier_admission,64,core/NumberReplacer,assertion_trop_faible,Note entre 7.0 et 8.0 avec seuil_eliminatoire par défaut non testée.
+cr_src.notes_f9f9df78,src/notes.py,verifier_admission,82,core/NumberReplacer,cas_limite_oublie,Moyenne entre 10.0 et 11.0 (ex: 10.5) non testée dans verifier_admission.
