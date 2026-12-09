@@ -91,18 +91,45 @@ def load_replay_interaction(replay_path: Path) -> LLMResult:
     )
 
 
-def _post_json(url: str, headers: dict[str, str], body: dict[str, Any], timeout: int = 90) -> dict[str, Any]:
+def _extract_retry_delay(err_body: str, default_delay: float = 15.0) -> float:
+    """Extrait le délai d'attente conseillé depuis un message 429 (ex: 'in 4.32s')."""
+    match = re.search(r"try again in\s+([0-9]+(?:\.[0-9]+)?)\s*(ms|s|m)?", err_body, flags=re.IGNORECASE)
+    if not match:
+        return default_delay
+    val = float(match.group(1))
+    unit = (match.group(2) or "s").lower()
+    if unit == "ms":
+        val /= 1000.0
+    elif unit == "m":
+        val *= 60.0
+    return max(val + 1.5, 2.0)
+
+
+def _post_json(
+    url: str,
+    headers: dict[str, str],
+    body: dict[str, Any],
+    timeout: int = 90,
+    max_retries: int = 5,
+) -> dict[str, Any]:
     data = json.dumps(body).encode("utf-8")
     req_headers = {"User-Agent": "OpenAI-Python/1.0", **headers}
-    req = urllib.request.Request(url, data=data, headers=req_headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Erreur HTTP {exc.code} sur {url}: {err_body}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Erreur réseau vers {url}: {exc.reason}") from exc
+    for attempt in range(1, max_retries + 1):
+        req = urllib.request.Request(url, data=data, headers=req_headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            if exc.code == 429 and attempt < max_retries:
+                delay = _extract_retry_delay(err_body)
+                print(f"[RATE LIMIT 429] Attente de {delay:.1f}s avant réessai ({attempt}/{max_retries})...")
+                time.sleep(delay)
+                continue
+            raise RuntimeError(f"Erreur HTTP {exc.code} sur {url}: {err_body}") from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"Erreur réseau vers {url}: {exc.reason}") from exc
+    raise RuntimeError(f"Échec après {max_retries} tentatives sur {url}")
 
 
 class LLMClient:

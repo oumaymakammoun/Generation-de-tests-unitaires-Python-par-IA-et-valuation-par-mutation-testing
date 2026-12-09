@@ -235,6 +235,7 @@ def main() -> int:
     parser.add_argument("--provider", default=None, help="Override LLM_PROVIDER (ex: mock, gemini, groq, ollama).")
     parser.add_argument("--model", default=None, help="Override LLM_MODEL.")
     parser.add_argument("--replay", default=None, help="Fichier brut prompts/raw/*.json à rejouer sans appel API.")
+    parser.add_argument("--skip-existing", action="store_true", help="Ignorer les modules dont le fichier de test existe déjà.")
     parser.add_argument("--list-models", action="store_true", help="Lister les modèles disponibles sur le provider.")
     args = parser.parse_args()
 
@@ -261,6 +262,15 @@ def main() -> int:
     client = LLMClient(provider=args.provider, model=args.model)
     success_count = 0
     for mod in modules:
+        expected_name = (
+            f"test_{mod.stem}_{variant_name}_run{args.run}.py"
+            if args.keep_runs
+            else f"test_{mod.stem}.py"
+        )
+        if args.skip_existing and (out_dir / expected_name).exists():
+            print(f"[SKIP] {(out_dir / expected_name).as_posix()} existe déjà.")
+            success_count += 1
+            continue
         ok, _ = generate_for_module(
             client=client,
             module_path=mod,
