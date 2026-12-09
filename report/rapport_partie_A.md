@@ -41,9 +41,10 @@ Le pipeline repose sur une séparation nette entre production des tests (Membre 
 ## 5. Prompt engineering et journal de prompts
 
 Trois prompts ont été conçus et comparés :
-- **`G-v1` (code seul)** : les docstrings sont retirées automatiquement par `strip_docstrings()` pour évaluer la génération sans spécification textuelle. Observation sur `module_1` : 5/5 tests valides, mais tendance à tester des valeurs arbitraires (ex. `quantite=15`) plutôt que les bornes exactes (`quantite=10`).
-- **`G-v2` (code + docstrings + règles `pytest` + exemple)** : guide explicitement l'IA sur les frontières (`<` vs `<=`), les branches, `pytest.raises` et les assertions précises (`pytest.approx`, `Decimal`). Observation sur `module_1` et `comptes` : 24/24 tests valides du premier coup, couverture explicite des bornes (`10`, `50`, `9`, `49`).
-- **`R-v1` (renforcement ciblé)** : fournit le `diff` du mutant survivant et la suite existante, tout en autorisant le statut `equivalent` afin d'éviter la génération de tests inutiles sur des mutants sémantiquement équivalents.
+- **`G-v1` (code seul)** : les docstrings sont retirées automatiquement par `strip_docstrings()` pour évaluer la génération sans spécification textuelle. Résultats sur les 4 modules : 42/42 valides au run 1 (mais 95 % de couverture seulement) et 49/51 (96,08 %) au run 2.
+- **`G-v2` (code + docstrings + règles `pytest` + exemple)** : guide explicitement l'IA sur les frontières (`<` vs `<=`), les branches, `pytest.raises` et les assertions précises (`pytest.approx`, `Decimal`). Résultats sur les 4 modules : 66/68 (97,06 %) au run 1 et 59/60 (98,33 %) au run 2, ramenés à **60/60 (100 %) et 100 % de couverture lignes & branches** après ~1 min de correction humaine sur 1 assertion (`test_verifier_admission_nominal_admitted`).
+- **`R-v1` (renforcement ciblé)** : fournit le `diff` du mutant survivant et la suite existante, tout en autorisant le statut `equivalent`. Sur 38 mutants traités (`37` nouveaux tests ajoutés + `1` mutant équivalent `cr_src.module_2_2fc27e23`), la suite `iter1` atteint **97/97 tests valides (100 %)** et fait passer le *mutation score* global de **87,05 % à 96,63 %** (13 survivants restants : 12 dans `notes.py`, 1 dans `module_2.py`).
+- **Coût total mesuré** : 50 993 tokens (231,89 s) pour la phase de génération (`G-v1` + `G-v2`) et 198 547 tokens (3 884,78 s avec pauses API 429) pour la phase de renforcement.
 
 *(Voir l'annexe `journal_prompts.md` pour le détail chronologique de chaque essai, tokens consommés et décisions.)*
 

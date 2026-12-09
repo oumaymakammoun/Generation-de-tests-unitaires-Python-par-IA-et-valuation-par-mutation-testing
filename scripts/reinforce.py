@@ -186,7 +186,7 @@ def main() -> int:
     parser.add_argument("--prompt", default="prompts/R-v1.txt", help="Chemin vers le prompt de renforcement.")
     parser.add_argument("--tests-dir", default="tests_generated/v0", help="Dossier de la suite de départ.")
     parser.add_argument("--out-dir", default="tests_generated/iter1", help="Dossier de sortie renforcé.")
-    parser.add_argument("--limit", type=int, default=None, help="Limiter le nombre de mutants traités.")
+    parser.add_argument("--limit", type=int, default=20, help="Limiter le nombre de mutants traités (0 = illimité, défaut: 20).")
     parser.add_argument("--no-verify", action="store_true", help="Ne pas exécuter pytest sur l'original après ajout.")
     parser.add_argument("--provider", default=None, help="Override LLM_PROVIDER (ex: mock, gemini, groq, ollama).")
     parser.add_argument("--model", default=None, help="Override LLM_MODEL.")
@@ -199,7 +199,7 @@ def main() -> int:
         return 1
 
     mutants = load_survivors(survivors_path)
-    if args.limit is not None:
+    if args.limit and args.limit > 0:
         mutants = mutants[: args.limit]
 
     prompt_template = Path(args.prompt).read_text(encoding="utf-8")
