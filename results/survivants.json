@@ -1,1 +1,354 @@
-
+{
+  "mutants": [
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_908a07de",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n + coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_ae29c7d5",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n - coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_7985af78",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n / coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_be483f51",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n // coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_a969e155",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n % coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_86d11fea",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n ** coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_dd5ac40a",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n >> coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_ee8008f2",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n << coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_00e6a610",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n | coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_a868fdc4",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n & coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_7e9c37f0",
+      "function": "calculer_moyenne_ponderee",
+      "line": 32,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -29,7 +29,7 @@\n         n = valider_note(note)\n         if isinstance(coeff, bool) or coeff < 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n-        somme_ponderee += n * coeff\n+        somme_ponderee += n ^ coeff\n         somme_coeffs += coeff\n \n     if somme_coeffs <= 0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_3bb53e0c",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee + somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_425e8937",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee - somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_9bf038c6",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee * somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_9dd936af",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee // somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_d3586c68",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee % somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_43447b9c",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee ** somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_baa0fbdd",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee >> somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_389dd7c4",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee << somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_f85bdb58",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee | somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_89d8b3c6",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee & somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_5c94bae3",
+      "function": "calculer_moyenne_ponderee",
+      "line": 37,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -34,7 +34,7 @@\n \n     if somme_coeffs <= 0:\n         raise ValueError(\"La somme des coefficients doit être strictement positive.\")\n-    return round(somme_ponderee / somme_coeffs, 2)\n+    return round(somme_ponderee ^ somme_coeffs, 2)\n \n \n def determiner_mention(moyenne: float) -> str:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_3d15958b",
+      "function": "calculer_moyenne_ponderee",
+      "line": 23,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) == len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_eca8e25a",
+      "function": "calculer_moyenne_ponderee",
+      "line": 23,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) < len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_2e4b0fff",
+      "function": "calculer_moyenne_ponderee",
+      "line": 23,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) <= len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_d424a8fe",
+      "function": "calculer_moyenne_ponderee",
+      "line": 23,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) > len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_c934ed51",
+      "function": "calculer_moyenne_ponderee",
+      "line": 23,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) >= len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_97df62eb",
+      "function": "calculer_moyenne_ponderee",
+      "line": 23,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) is len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_26e2fd3e",
+      "function": "calculer_moyenne_ponderee",
+      "line": 23,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -20,7 +20,7 @@\n     Lève ``ValueError`` si les listes sont vides, de longueurs différentes,\n     ou si la somme des coefficients est nulle ou négative.\n     \"\"\"\n-    if not notes or len(notes) != len(coefficients):\n+    if not notes or len(notes) is not len(coefficients):\n         raise ValueError(\"Les listes de notes et de coefficients doivent être non vides et de même taille.\")\n \n     somme_ponderee = 0.0"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_42964f9f",
+      "function": "valider_note",
+      "line": 12,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -9,7 +9,7 @@\n     \"\"\"Vérifie qu'une note est comprise entre 0.0 et 20.0 inclus.\"\"\"\n     if isinstance(note, bool) or not isinstance(note, (int, float)):\n         raise TypeError(\"La note doit être un nombre.\")\n-    if note < 0.0 or note > 20.0:\n+    if note == 0.0 or note > 20.0:\n         raise ValueError(\"La note doit être comprise entre 0 et 20.\")\n     return float(note)"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_34cc6eaa",
+      "function": "calculer_moyenne_ponderee",
+      "line": 30,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff == 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_b7b6fd29",
+      "function": "determiner_mention",
+      "line": 50,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -47,7 +47,7 @@\n     - ``>= 16`` : ``\"Très bien\"``\n     \"\"\"\n     m = valider_note(moyenne)\n-    if m < 10.0:\n+    if m == 10.0:\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_e49274e7",
+      "function": "determiner_mention",
+      "line": 52,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -49,7 +49,7 @@\n     m = valider_note(moyenne)\n     if m < 10.0:\n         return \"Ajourné\"\n-    if m < 12.0:\n+    if m == 12.0:\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_d61f2e07",
+      "function": "determiner_mention",
+      "line": 54,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -51,7 +51,7 @@\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\"\n-    if m < 14.0:\n+    if m == 14.0:\n         return \"Assez bien\"\n     if m < 16.0:\n         return \"Bien\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_a0f0e5a9",
+      "function": "determiner_mention",
+      "line": 56,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -53,7 +53,7 @@\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\"\n-    if m < 16.0:\n+    if m == 16.0:\n         return \"Bien\"\n     return \"Très bien\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_c97d9872",
+      "function": "verifier_admission",
+      "line": 79,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -76,7 +76,7 @@\n         raise ValueError(\"La liste des notes d'UE ne peut pas être vide.\")\n \n     for note in notes_ue:\n-        if valider_note(note) < seuil:\n+        if valider_note(note) == seuil:\n             return False, \"Note éliminatoire détectée\"\n \n     if moy < 10.0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_4de19f33",
+      "function": "verifier_admission",
+      "line": 82,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -79,7 +79,7 @@\n         if valider_note(note) < seuil:\n             return False, \"Note éliminatoire détectée\"\n \n-    if moy < 10.0:\n+    if moy == 10.0:\n         return False, \"Moyenne insuffisante\"\n     return True, f\"Admis ({determiner_mention(moy)})\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_61073494",
+      "function": "valider_note",
+      "line": 12,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -9,7 +9,7 @@\n     \"\"\"Vérifie qu'une note est comprise entre 0.0 et 20.0 inclus.\"\"\"\n     if isinstance(note, bool) or not isinstance(note, (int, float)):\n         raise TypeError(\"La note doit être un nombre.\")\n-    if note < 0.0 or note > 20.0:\n+    if note != 0.0 or note > 20.0:\n         raise ValueError(\"La note doit être comprise entre 0 et 20.\")\n     return float(note)"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_5c54c192",
+      "function": "calculer_moyenne_ponderee",
+      "line": 30,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff != 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_e42cb9ed",
+      "function": "determiner_mention",
+      "line": 50,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -47,7 +47,7 @@\n     - ``>= 16`` : ``\"Très bien\"``\n     \"\"\"\n     m = valider_note(moyenne)\n-    if m < 10.0:\n+    if m != 10.0:\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_492ac2f0",
+      "function": "determiner_mention",
+      "line": 52,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -49,7 +49,7 @@\n     m = valider_note(moyenne)\n     if m < 10.0:\n         return \"Ajourné\"\n-    if m < 12.0:\n+    if m != 12.0:\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_2652c3d3",
+      "function": "determiner_mention",
+      "line": 54,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -51,7 +51,7 @@\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\"\n-    if m < 14.0:\n+    if m != 14.0:\n         return \"Assez bien\"\n     if m < 16.0:\n         return \"Bien\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_9e927f00",
+      "function": "determiner_mention",
+      "line": 56,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -53,7 +53,7 @@\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\"\n-    if m < 16.0:\n+    if m != 16.0:\n         return \"Bien\"\n     return \"Très bien\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_e745b08c",
+      "function": "verifier_admission",
+      "line": 79,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -76,7 +76,7 @@\n         raise ValueError(\"La liste des notes d'UE ne peut pas être vide.\")\n \n     for note in notes_ue:\n-        if valider_note(note) < seuil:\n+        if valider_note(note) != seuil:\n             return False, \"Note éliminatoire détectée\"\n \n     if moy < 10.0:"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_8c97156f",
+      "function": "verifier_admission",
+      "line": 82,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -79,7 +79,7 @@\n         if valider_note(note) < seuil:\n             return False, \"Note éliminatoire détectée\"\n \n-    if moy < 10.0:\n+    if moy != 10.0:\n         return False, \"Moyenne insuffisante\"\n     return True, f\"Admis ({determiner_mention(moy)})\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_36d1e01a",
+      "function": "valider_note",
+      "line": 12,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -9,7 +9,7 @@\n     \"\"\"Vérifie qu'une note est comprise entre 0.0 et 20.0 inclus.\"\"\"\n     if isinstance(note, bool) or not isinstance(note, (int, float)):\n         raise TypeError(\"La note doit être un nombre.\")\n-    if note < 0.0 or note > 20.0:\n+    if note <= 0.0 or note > 20.0:\n         raise ValueError(\"La note doit être comprise entre 0 et 20.\")\n     return float(note)"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_05298bff",
+      "function": "calculer_moyenne_ponderee",
+      "line": 30,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -27,7 +27,7 @@\n     somme_coeffs = 0.0\n     for note, coeff in zip(notes, coefficients):\n         n = valider_note(note)\n-        if isinstance(coeff, bool) or coeff < 0:\n+        if isinstance(coeff, bool) or coeff <= 0:\n             raise ValueError(\"Chaque coefficient doit être positif ou nul.\")\n         somme_ponderee += n * coeff\n         somme_coeffs += coeff"
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_fdf9ff21",
+      "function": "determiner_mention",
+      "line": 50,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -47,7 +47,7 @@\n     - ``>= 16`` : ``\"Très bien\"``\n     \"\"\"\n     m = valider_note(moyenne)\n-    if m < 10.0:\n+    if m <= 10.0:\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_812937d4",
+      "function": "determiner_mention",
+      "line": 52,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -49,7 +49,7 @@\n     m = valider_note(moyenne)\n     if m < 10.0:\n         return \"Ajourné\"\n-    if m < 12.0:\n+    if m <= 12.0:\n         return \"Passable\"\n     if m < 14.0:\n         return \"Assez bien\""
+    },
+    {
+      "module": "src/notes.py",
+      "mutant_id": "cr_src.notes_91407d39",
+      "function": "determiner_mention",
+      "line": 54,
+      "diff": "--- mutation diff ---\n--- a/src\\notes.py\n+++ b/src\\notes.py\n@@ -51,7 +51,7 @@\n         return \"Ajourné\"\n     if m < 12.0:\n         return \"Passable\"\n-    if m < 14.0:\n+    if m <= 14.0:\n         return \"Assez bien\"\n     if m < 16.0:\n         return \"Bien\""
+    }
+  ]
+}
