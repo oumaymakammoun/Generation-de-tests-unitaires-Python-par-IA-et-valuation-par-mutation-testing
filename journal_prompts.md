@@ -17,9 +17,11 @@ Ce journal trace chaque essai de prompt (génération `G-v*` et renforcement `R-
 | 2026-12-09 | `G-v2` | 0 (mock) | `mock-expert-v1` | `comptes`, `module_1` | 2/2 (100%) | 3 | 3/3 (100%) | Validation bout-en-bout du pipeline sans clé API | Pipeline validé, prêt pour runs réels |
 | 2026-12-09 | `G-v1` | 1 | `groq / openai/gpt-oss-120b` | `module_1` | 1/1 (100%) | 5 | 5/5 (100%) | 1285 tokens, 4.17s. Couvre cas nominaux et erreurs, mais frontière `quantite == 10` non testée (`quantite=15`) | Livrable S1 atteint ; comparer avec `G-v2` en S2 |
 | 2026-12-09 | `G-v2` | 1 | `groq / openai/gpt-oss-120b` | `comptes`, `module_1` | 2/2 (100%) | 24 (16 + 8) | 24/24 (100%) | 5092 tokens, 8.35s total. Couvre toutes les frontières (`10`, `50`, `9`, `49`) et les cas d'erreur | Très prometteur ; attendre les 3-4 modules finaux + run 2 |
-| _À compléter_ | `G-v1` | 1-2 | `openai/gpt-oss-120b` | _3-4 modules finaux_ | _-_ | _-_ | _-_ | _Lancer `G-v1` sur tous les modules (2 runs)_ | _Comparer avec G-v2_ |
-| _À compléter_ | `G-v2` | 2 | `openai/gpt-oss-120b` | _3-4 modules finaux_ | _-_ | _-_ | _-_ | _Lancer le run 2 de `G-v2`_ | _Retenir la meilleure variante_ |
-| _À compléter_ | `R-v1` | 1 | `openai/gpt-oss-120b` | _survivants_ | _-_ | _-_ | _-_ | _Renforcement itération 1 sur `survivants.json`_ | _Mesurer gain de mutation score_ |
+| 2026-12-09 | `G-v1` | 1 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 42 | 42/42 (100%) | Couverture totale 95 % (lignes 57, 66 de `comptes` et 22, 39, 52 de `module_2` manquées) | Insuffisant sur les cas limites/exceptions |
+| 2026-12-09 | `G-v1` | 2 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 51 | 49/51 (96.08%) | 2 `assertion_fausse`, 0 erreur syntaxe/import, 0 instable | Écarté au profit de `G-v2` |
+| 2026-12-09 | `G-v2` | 1 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 68 | 66/68 (97.06%) | 2 `assertion_fausse`, 0 erreur syntaxe/import, 0 instable | Bonne richesse de tests |
+| 2026-12-09 | `G-v2` | 2 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 60 | 59/60 (98.33%) -> **60/60 (100%)** | 1 `assertion_fausse` (`test_verifier_admission_nominal_admitted` : mention `"Passable"` au lieu de `"Assez bien"` pour 12.0). Corrigé en ~1 min après vérification docstring -> **100 % couverture lignes & branches** | **Variante `G-v2` retenue pour `v0`** |
+| _À compléter_ | `R-v1` | 1 | `openai/gpt-oss-120b` | _survivants_ | _-_ | _-_ | _-_ | _Renforcement itération 1 sur `results/survivants.json`_ | _Mesurer gain de mutation score_ |
 
 ## Notes d'itération
 
