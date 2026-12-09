@@ -1,1 +1,21 @@
+[project]
+name = "ai-unit-test-mutation"
+version = "0.1.0"
+description = "Génération de tests unitaires Python par IA et évaluation par mutation testing"
+requires-python = ">=3.11"
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests_smoke", "tests_generated"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/"]
+tests_dir = ["tests_generated/v0/"]
