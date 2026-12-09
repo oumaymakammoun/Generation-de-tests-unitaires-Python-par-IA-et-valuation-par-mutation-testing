@@ -1,0 +1,5 @@
+test_id,category,detail
+tests_smoke.test_smoke::test_smoke_comptes,valide,
+tests_smoke.test_smoke::test_smoke_module_1,valide,
+tests_smoke.test_smoke::test_smoke_module_2,valide,
+tests_smoke.test_smoke::test_smoke_notes,valide,
