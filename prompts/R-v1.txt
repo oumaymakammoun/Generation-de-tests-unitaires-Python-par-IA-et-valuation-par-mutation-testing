@@ -24,13 +24,14 @@ Tests déjà présents dans le fichier (ne crée pas de doublon de nom ni de com
 
 Règles :
 - Appuie-toi sur la docstring et la spécification du code original.
+- Inclus dans `"imports"` TOUS les imports nécessaires au nouveau test s'ils manquent dans les tests existants (ex: `from decimal import Decimal`, `from src.{module_name} import ...`).
 - Le champ `code` ne doit contenir aucune balise markdown ``` et doit définir une fonction `def test_...():`.
 - Réponds UNIQUEMENT avec un objet JSON valide respectant strictement ce schéma :
 {{
   "mutant_id": "{mutant_id}",
   "status": "new_test" | "equivalent",
   "analysis": "Explication concise de la survie du mutant ou de son équivalence.",
-  "imports": ["import pytest"],
+  "imports": ["import pytest", "from decimal import Decimal"],
   "test": {{
     "name": "test_...",
     "target_function": "nom_fonction",

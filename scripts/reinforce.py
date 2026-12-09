@@ -81,7 +81,14 @@ def append_test_to_file(
         return False
 
     previous_content = target_file.read_text(encoding="utf-8") if target_file.exists() else ""
-    missing_imports = [imp for imp in response.imports if imp not in previous_content]
+    top_level_lines = {
+        line.strip()
+        for line in previous_content.splitlines()
+        if line and not line[0].isspace() and line.startswith(("import ", "from "))
+    }
+    missing_imports = [imp.strip() for imp in response.imports if imp.strip() not in top_level_lines]
+    if "Decimal(" in response.test.code and not any("Decimal" in imp for imp in top_level_lines | set(missing_imports)):
+        missing_imports.append("from decimal import Decimal")
 
     addition_lines = [
         "",
@@ -91,7 +98,14 @@ def append_test_to_file(
     ]
     new_content = previous_content.rstrip() + "\n"
     if missing_imports:
-        new_content = "\n".join(missing_imports) + "\n" + new_content
+        lines = new_content.splitlines()
+        insert_idx = 0
+        for idx, line in enumerate(lines):
+            if line.startswith(("import ", "from ")):
+                insert_idx = idx + 1
+        for imp in reversed(missing_imports):
+            lines.insert(insert_idx, imp)
+        new_content = "\n".join(lines) + "\n"
     new_content += "\n".join(addition_lines)
 
     target_file.write_text(new_content, encoding="utf-8")
