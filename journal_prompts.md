@@ -21,7 +21,7 @@ Ce journal trace chaque essai de prompt (génération `G-v*` et renforcement `R-
 | 2026-12-09 | `G-v1` | 2 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 51 | 49/51 (96.08%) | 2 `assertion_fausse`, 0 erreur syntaxe/import, 0 instable | Écarté au profit de `G-v2` |
 | 2026-12-09 | `G-v2` | 1 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 68 | 66/68 (97.06%) | 2 `assertion_fausse`, 0 erreur syntaxe/import, 0 instable | Bonne richesse de tests |
 | 2026-12-09 | `G-v2` | 2 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 60 | 59/60 (98.33%) -> **60/60 (100%)** | 1 `assertion_fausse` (`test_verifier_admission_nominal_admitted` : mention `"Passable"` au lieu de `"Assez bien"` pour 12.0). Corrigé en ~1 min après vérification docstring -> **100 % couverture lignes & branches** | **Variante `G-v2` retenue pour `v0`** |
-| _À compléter_ | `R-v1` | 1 | `openai/gpt-oss-120b` | _survivants_ | _-_ | _-_ | _-_ | _Renforcement itération 1 sur `results/survivants.json`_ | _Mesurer gain de mutation score_ |
+| 2026-12-09 | `R-v1` | 1 (38/50 mut.) | `groq / openai/gpt-oss-120b` | `module_2` (28), `module_1` (3), `comptes` (5), `notes` (2) | 38/38 (100%) | +37 (total 97) | **97/97 (100%)** | 37 nouveaux tests valides + 1 mutant équivalent identifié (`cr_src.module_2_2fc27e23` : `== 0` vs `<= 0`). Arrêt à l'étape 39 sur quota Groq (échantillon de 38 mutants déjà conforme au plan 30-50) | **Suite `iter1` prête pour mesure APRÈS (`results/iter1.csv`)** |
 
 ## Notes d'itération
 
