@@ -217,7 +217,8 @@ def main() -> int:
     stats = {"added": 0, "equivalent": 0, "skipped_or_failed": 0}
     existing_by_file: dict[Path, set[str]] = {}
 
-    for mutant in mutants:
+    for idx, mutant in enumerate(mutants, start=1):
+        print(f"[{idx}/{len(mutants)}] Traitement de {mutant.mutant_id} ({mutant.module})...", flush=True)
         mod_stem = Path(mutant.module).stem
         target_file = out_dir / f"test_{mod_stem}.py"
         if target_file not in existing_by_file:
