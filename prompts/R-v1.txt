@@ -1,1 +1,40 @@
+Tu es un ingénieur QA expert en mutation testing (`mutmut`) et `pytest`.
+Un mutant a SURVÉCU à la suite de tests actuelle sur le module `{module_name}` (`{module_path}`).
 
+Objectif :
+Analyse le diff du mutant ci-dessous et :
+- Si le mutant modifie le comportement observable (non équivalent) : écris UN nouveau test `pytest` qui **PASSE sur le code original** et **ÉCHOUE sur le mutant**.
+- Si le mutant est sémantiquement **équivalent** (aucune entrée possible ne peut produire un résultat ou effet différent, ex: code mort, réécriture algébrique identique) : indique `"status": "equivalent"` et explique pourquoi dans `"analysis"`.
+
+Code original du module :
+```python
+{source_code}
+```
+
+Identifiant du mutant : `{mutant_id}`
+Diff du mutant (original -> mutant) :
+```diff
+{mutant_diff}
+```
+
+Tests déjà présents dans le fichier (ne crée pas de doublon de nom ni de comportement) :
+```python
+{existing_tests}
+```
+
+Règles :
+- Appuie-toi sur la docstring et la spécification du code original.
+- Le champ `code` ne doit contenir aucune balise markdown ``` et doit définir une fonction `def test_...():`.
+- Réponds UNIQUEMENT avec un objet JSON valide respectant strictement ce schéma :
+{{
+  "mutant_id": "{mutant_id}",
+  "status": "new_test" | "equivalent",
+  "analysis": "Explication concise de la survie du mutant ou de son équivalence.",
+  "imports": ["import pytest"],
+  "test": {{
+    "name": "test_...",
+    "target_function": "nom_fonction",
+    "objective": "Comment ce test tue le mutant {mutant_id}",
+    "code": "def test_...():\n    ..."
+  }} // null si status == "equivalent"
+}}

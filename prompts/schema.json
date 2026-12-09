@@ -1,1 +1,210 @@
-
+{
+  "generation_response": {
+    "$defs": {
+      "GeneratedTest": {
+        "description": "Un test unitaire pytest généré par le LLM.",
+        "properties": {
+          "name": {
+            "description": "Nom de la fonction de test (doit commencer par 'test_').",
+            "title": "Name",
+            "type": "string"
+          },
+          "target_function": {
+            "description": "Nom de la fonction ou méthode du module ciblée par ce test.",
+            "title": "Target Function",
+            "type": "string"
+          },
+          "objective": {
+            "description": "Courte description du comportement ou cas limite vérifié.",
+            "title": "Objective",
+            "type": "string"
+          },
+          "code": {
+            "description": "Code Python complet de la fonction de test pytest (sans balises markdown).",
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "target_function",
+          "objective",
+          "code"
+        ],
+        "title": "GeneratedTest",
+        "type": "object"
+      }
+    },
+    "description": "Réponse JSON attendue lors de la phase de génération initiale (G-v1 / G-v2).",
+    "properties": {
+      "module_name": {
+        "description": "Nom du module Python testé (ex: 'comptes').",
+        "title": "Module Name",
+        "type": "string"
+      },
+      "imports": {
+        "description": "Lignes d'import Python nécessaires en tête du fichier de test.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Imports",
+        "type": "array"
+      },
+      "tests": {
+        "description": "Liste des tests unitaires générés.",
+        "items": {
+          "$ref": "#/$defs/GeneratedTest"
+        },
+        "minItems": 1,
+        "title": "Tests",
+        "type": "array"
+      }
+    },
+    "required": [
+      "module_name",
+      "tests"
+    ],
+    "title": "GenerationSuiteResponse",
+    "type": "object"
+  },
+  "reinforcement_response": {
+    "$defs": {
+      "GeneratedTest": {
+        "description": "Un test unitaire pytest généré par le LLM.",
+        "properties": {
+          "name": {
+            "description": "Nom de la fonction de test (doit commencer par 'test_').",
+            "title": "Name",
+            "type": "string"
+          },
+          "target_function": {
+            "description": "Nom de la fonction ou méthode du module ciblée par ce test.",
+            "title": "Target Function",
+            "type": "string"
+          },
+          "objective": {
+            "description": "Courte description du comportement ou cas limite vérifié.",
+            "title": "Objective",
+            "type": "string"
+          },
+          "code": {
+            "description": "Code Python complet de la fonction de test pytest (sans balises markdown).",
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "target_function",
+          "objective",
+          "code"
+        ],
+        "title": "GeneratedTest",
+        "type": "object"
+      }
+    },
+    "description": "Réponse JSON attendue lors de la phase de renforcement sur un mutant (R-v1).",
+    "properties": {
+      "mutant_id": {
+        "description": "Identifiant du mutant ciblé.",
+        "title": "Mutant Id",
+        "type": "string"
+      },
+      "status": {
+        "description": "'new_test' si un test tueur est proposé, 'equivalent' si le mutant est équivalent.",
+        "enum": [
+          "new_test",
+          "equivalent"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "analysis": {
+        "description": "Explication de la survie du mutant ou justification de son équivalence.",
+        "minLength": 10,
+        "title": "Analysis",
+        "type": "string"
+      },
+      "imports": {
+        "description": "Imports supplémentaires éventuellement requis pour le nouveau test.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Imports",
+        "type": "array"
+      },
+      "test": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/GeneratedTest"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Nouveau test ciblant le mutant (obligatoire si status == 'new_test')."
+      }
+    },
+    "required": [
+      "mutant_id",
+      "status",
+      "analysis"
+    ],
+    "title": "ReinforcementResponse",
+    "type": "object"
+  },
+  "mutant_record": {
+    "description": "Contrat d'entrée pour un mutant survivant dans survivants.json (produit par Membre B).",
+    "properties": {
+      "module": {
+        "description": "Chemin ou nom du module muté (ex: 'src/comptes.py').",
+        "title": "Module",
+        "type": "string"
+      },
+      "mutant_id": {
+        "description": "Identifiant unique du mutant mutmut.",
+        "title": "Mutant Id",
+        "type": "string"
+      },
+      "diff": {
+        "description": "Diff unifié entre le code original et le mutant.",
+        "title": "Diff",
+        "type": "string"
+      },
+      "function": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Fonction concernée si connue.",
+        "title": "Function"
+      },
+      "line": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Ligne mutée si connue.",
+        "title": "Line"
+      }
+    },
+    "required": [
+      "module",
+      "mutant_id",
+      "diff"
+    ],
+    "title": "MutantRecord",
+    "type": "object"
+  }
+}

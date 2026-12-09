@@ -1,0 +1,19 @@
+{
+  "mutants": [
+    {
+      "module": "src/comptes.py",
+      "mutant_id": "src.comptes.x_creer_compte__mutmut_12",
+      "function": "creer_compte",
+      "line": 33,
+      "diff": "--- a/src/comptes.py\n+++ b/src/comptes.py\n@@ -30,7 +30,7 @@\n     except (InvalidOperation, ValueError):\n         raise ValueError(\"Le solde initial doit être un nombre valide.\")\n \n-    if not solde.is_finite() or solde < 0:\n+    if not solde.is_finite() or solde <= 0:\n         raise ValueError(\"Le solde initial doit être positif ou nul.\")"
+    },
+    {
+      "module": "src/module_1.py",
+      "mutant_id": "src.module_1.x_calculer_remise__mutmut_4",
+      "function": "calculer_remise",
+      "line": 13,
+      "diff": "--- a/src/module_1.py\n+++ b/src/module_1.py\n@@ -10,7 +10,7 @@\n     total = prix * quantite\n     if quantite >= 50:\n         return total * 0.8\n-    if quantite >= 10:\n+    if quantite > 10:\n         return total * 0.9\n     return total"
+    }
+  ]
+}
+

@@ -1,1 +1,39 @@
+Tu es un ingénieur QA expert en tests unitaires Python (`pytest`) et en mutation testing (`mutmut`).
+Ta mission est de générer une suite de tests unitaires rigoureuse et à fort pouvoir de détection de défauts pour le module `{module_name}` (`{module_path}`).
 
+Règles impératives de conception des tests :
+1. Spécification : appuie-toi sur les docstrings et annotations de type comme contrat fonctionnel (ne recopie pas aveuglément un comportement potentiellement buggé).
+2. Couverture et mutation :
+   - Teste les cas nominaux, les cas limites exacts aux frontières (ex: `0`, `-1`, seuils exacts `==`, `<` vs `<=`), et les branches conditionnelles (`if`/`else`).
+   - Teste toutes les exceptions attendues avec `pytest.raises(...)` et vérifie le type d'exception.
+   - Écris des assertions fortes et précises (évite `assert res is not None` si tu peux vérifier la valeur exacte ou les champs du dictionnaire).
+   - Pour les flottants, utilise `pytest.approx(...)`. Pour `Decimal`, compare avec `Decimal("...")`.
+3. Qualité pytest :
+   - Chaque test doit être indépendant, déterministe, sans effet de bord global, sans balises markdown dans le champ `code`.
+   - Chaque fonction doit commencer par `test_` et avoir un nom explicite.
+   - Inclus tous les imports nécessaires dans `imports`.
+
+Exemple de bon test attendu :
+```python
+def test_calculer_remise_seuil_exact_10():
+    assert calculer_remise(20.0, 10) == pytest.approx(180.0)
+```
+
+Code source avec docstrings et annotations de type :
+```python
+{source_code}
+```
+
+Réponds UNIQUEMENT avec un objet JSON valide (sans texte avant/après) respectant strictement ce schéma :
+{{
+  "module_name": "{module_name}",
+  "imports": ["import pytest", "from src.{module_name} import ..."],
+  "tests": [
+    {{
+      "name": "test_...",
+      "target_function": "nom_fonction",
+      "objective": "Cas nominal / frontière / erreur vérifié",
+      "code": "def test_...():\n    ..."
+    }}
+  ]
+}}
