@@ -1,1 +1,6 @@
-
+iteration,module,tests_total,tests_valides,line_cov_pct,branch_cov_pct,mutants_total,mutants_killed,mutants_survived,mutants_timeout,mutation_score_pct,duration_cov_s,duration_mutmut_s
+iter1,src/comptes.py,97,97,100.0,100.0,37,37,0,0,100.0,0.87,189.82
+iter1,src/module_1.py,97,97,100.0,100.0,69,69,0,0,100.0,0.87,189.82
+iter1,src/module_2.py,97,97,100.0,100.0,149,148,1,0,99.33,0.87,189.82
+iter1,src/notes.py,97,97,100.0,100.0,131,119,12,0,90.84,0.87,189.82
+iter1,TOTAL,97,97,100.0,100.0,386,373,13,0,96.63,0.87,189.82
