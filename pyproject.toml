@@ -1,3 +1,8 @@
+[project]
+name = "ai-unit-test-mutation"
+version = "0.1.0"
+description = "Génération de tests unitaires Python par IA et évaluation par mutation testing"
+requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
