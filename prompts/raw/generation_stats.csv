@@ -23,3 +23,4 @@ timestamp_utc,module,variant,run,provider,model,attempts,json_valid,num_tests,pr
 2026-12-09T20:30:51Z,module_1,G-v2,2,groq,openai/gpt-oss-120b,1,True,9,767,1095,1862,20.227,prompts\raw\gen_G-v2_module_1_run2_try1_20261209T203051Z.json
 2026-12-09T20:31:07Z,module_2,G-v2,2,groq,openai/gpt-oss-120b,1,True,22,1412,3040,4452,15.984,prompts\raw\gen_G-v2_module_2_run2_try1_20261209T203107Z.json
 2026-12-09T20:31:44Z,notes,G-v2,2,groq,openai/gpt-oss-120b,1,True,15,1414,2068,3482,37.082,prompts\raw\gen_G-v2_notes_run2_try1_20261209T203144Z.json
+2026-12-09T22:39:12Z,comptes,G-v2,1,groq,openai/gpt-oss-120b,1,True,14,1087,2092,3179,22.966,C:\Users\User\Desktop\GI3\Projet_Test\Generation-de-tests-unitaires-Python-par-IA-et-valuation-par-mutation-testing\prompts\raw\gen_G-v2_comptes_run2_try1_20261209T203030Z.json

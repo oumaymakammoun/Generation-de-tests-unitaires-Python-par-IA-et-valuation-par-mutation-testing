@@ -21,7 +21,15 @@ Ce journal trace chaque essai de prompt (génération `G-v*` et renforcement `R-
 | 2026-12-09 | `G-v1` | 2 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 51 | 49/51 (96.08%) | 2 `assertion_fausse`, 0 erreur syntaxe/import, 0 instable | Écarté au profit de `G-v2` |
 | 2026-12-09 | `G-v2` | 1 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 68 | 66/68 (97.06%) | 2 `assertion_fausse`, 0 erreur syntaxe/import, 0 instable | Bonne richesse de tests |
 | 2026-12-09 | `G-v2` | 2 (4 mod.) | `groq / openai/gpt-oss-120b` | `comptes`, `module_1`, `module_2`, `notes` | 4/4 (100%) | 60 | 59/60 (98.33%) -> **60/60 (100%)** | 1 `assertion_fausse` (`test_verifier_admission_nominal_admitted` : mention `"Passable"` au lieu de `"Assez bien"` pour 12.0). Corrigé en ~1 min après vérification docstring -> **100 % couverture lignes & branches** | **Variante `G-v2` retenue pour `v0`** |
-| 2026-12-09 | `R-v1` | 1 (38/50 mut.) | `groq / openai/gpt-oss-120b` | `module_2` (28), `module_1` (3), `comptes` (5), `notes` (2) | 38/38 (100%) | +37 (total 97) | **97/97 (100%)** | 37 nouveaux tests valides + 1 mutant équivalent identifié (`cr_src.module_2_2fc27e23` : `== 0` vs `<= 0`). Arrêt à l'étape 39 sur quota Groq (échantillon de 38 mutants déjà conforme au plan 30-50) | **Suite `iter1` prête pour mesure APRÈS (`results/iter1.csv`)** |
+| 2026-12-09 | `R-v1` | 1 (38/50 mut.) | `groq / openai/gpt-oss-120b` | `module_2` (28), `module_1` (3), `comptes` (5), `notes` (2) | 38/38 (100%) | +37 (total 97) | **97/97 (100%)** | 37 nouveaux tests valides + 1 mutant équivalent (`cr_src.module_2_2fc27e23`). Mutation score : **87.05 % → 96.63 %** (13 survivants restants : 12 dans `notes.py`, 1 dans `module_2.py`) | **Suite `iter1` validée (objectif atteint, itération 2 optionnelle)** |
+
+## Bilan des coûts IA (mesurés dans `prompts/raw/`)
+
+| Phase | Appels Groq | Tokens totaux | Temps total (avec pauses 429) |
+|---|---|---|---|
+| Génération (`G-v1` + `G-v2`, 2 runs) | 19 | 50 993 | 231.89 s (~3 min 52 s) |
+| Renforcement (`R-v1`, 1re itération + essais) | 46 | 198 547 | 3 884.78 s (~64 min 45 s) |
+| **Total IA** | **65** | **249 540** | **4 116.67 s** |
 
 ## Notes d'itération
 
